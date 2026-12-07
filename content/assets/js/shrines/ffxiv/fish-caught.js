@@ -1,4 +1,4 @@
-/* FroggyFish ♡ My Catches v0.8
+/* FroggyFish ♡ My Catches v0.9
    One game sync: IDs come exclusively from the existing /api/fish response.
    Names, game descriptions and item art come from XIVAPI v2, with a local
    catalogue and browser cache. No changes to the Worker or forecast scheduler.
@@ -8,7 +8,6 @@
   if (!root) return;
 
   const $ = selector => root.querySelector(selector);
-  const windowsPanel = $('[data-fish-windows]');
   const caughtPanel = $('[data-fish-caught-panel]');
   const grid = $('[data-fish-caught-grid]');
   const count = $('[data-fish-caught-resultcount]');
@@ -17,7 +16,8 @@
   const sort = $('[data-fish-caught-sort]');
   const meta = $('[data-fish-caught-meta]');
   const retry = $('[data-fish-caught-retry]');
-  if (!windowsPanel || !caughtPanel || !grid || !count || !search || !expansion || !meta) return;
+  if (!caughtPanel || !grid || !count || !search || !expansion || !meta) return;
+  caughtPanel.hidden = false;
 
   const CATALOGUE = '/assets/data/ffxiv/froggyfish-catalogue.json';
   const CACHE_KEY = 'froggyfish-item-metadata-v07'; // reuse the existing cache on upgrades
@@ -28,7 +28,6 @@
   let caught = [];
   let progressCount = null;
   let receivedIds = false;
-  let view = 'windows';
   let fetching = false;
   let lastLookupError = false;
   let catalogueReady = false;
@@ -140,7 +139,6 @@
     expansion.hidden = !available.length;
   }
   function render() {
-    if (view !== 'caught') return;
     const q = search.value.trim().toLocaleLowerCase('en');
     const ex = expansion.value;
     const mode = sort?.value || 'name';
@@ -199,7 +197,7 @@
     const ids = caught.filter(x => (!byId.has(x.id) || !byId.get(x.id).icon) &&
       (force || (retryAfter.get(x.id) || 0) <= now)).map(x => x.id);
     if (!ids.length) {
-      if (view === 'caught') meta.textContent = '♡ Real in-game fish icons & names from XIVAPI v2 · catches from Aggro';
+      meta.textContent = '♡ Real in-game fish icons & names from XIVAPI v2 · catches from Aggro';
       return;
     }
     fetching = true;
@@ -244,13 +242,6 @@
       render();
     }
   }
-  root.querySelectorAll('[data-fish-view]').forEach(button => button.addEventListener('click', () => {
-    view = button.dataset.fishView;
-    root.querySelectorAll('[data-fish-view]').forEach(tab => tab.setAttribute('aria-pressed',String(tab === button)));
-    windowsPanel.hidden = view !== 'windows';
-    caughtPanel.hidden = view !== 'caught';
-    if (view === 'caught') {render();lookup();}
-  }));
   search.addEventListener('input',render);
   expansion.addEventListener('change',render);
   sort?.addEventListener('change',render);
@@ -264,7 +255,7 @@
     caught = list || [];
     refreshExpansionOptions();
     render();
-    if (view === 'caught') lookup();
+    lookup();
   });
   loadCatalogue();
 })();

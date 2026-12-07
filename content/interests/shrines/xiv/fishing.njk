@@ -5,75 +5,98 @@ permalink: /shrines/finalfantasyxiv/fishing/
 ---
 <link rel="stylesheet" href="/assets/css/ffxiv/froggyfish.css">
 
-<section class="ff-fish ff-fish--full" data-froggyfish="full" data-api="https://froggyfish-live.theonlyfrogs.workers.dev/api/fish" aria-label="Aggro's big-fishing tracker">
+<section class="ff-fish ff-fish--full" data-froggyfish="full" data-api="https://froggyfish-live.theonlyfrogs.workers.dev/api/fish" aria-label="Aggro's big-fishing collection">
   <header class="ff-fish__hero">
     <div>
       <span class="ff-fish__eyebrow">✦ Aggro's little fishing diary ✦</span>
       <h1>🐸 FroggyFish <span class="ff-fish__heart">♡</span></h1>
-      <p>Every big fish I still need, with real windows from Sisipu and catches synced straight from FFXIV.</p>
+      <p>Every big fish Aggro has caught, synced straight from the fishing log in FFXIV.</p>
       <div class="ff-fish__hero-tags" aria-label="Features">
-        <span>🎣 big fish</span><span>🌸 quiet nights</span><span>☁ live from Eorzea</span>
+        <span>🎣 big fish</span>
+        <span>🌸 little victories</span>
+        <span>☁ live from Eorzea</span>
       </div>
     </div>
     <div class="ff-fish__hero-pond" aria-hidden="true">🐸<span>✿</span></div>
   </header>
 
   <div class="ff-fish__summary" aria-live="polite">
-    <div class="ff-fish__stat"><span>caught</span><strong data-fish-caught>—</strong><small>little victories ✧</small></div>
-    <div class="ff-fish__stat"><span>still missing</span><strong data-fish-missing>—</strong><small>future adventures ♡</small></div>
-    <div class="ff-fish__stat"><span>catchable now</span><strong data-fish-open>—</strong><small>of the windows loaded</small></div>
-    <div class="ff-fish__stat"><span>window checks</span><strong data-fish-checked>—</strong><small data-fish-checktotal>waiting to check</small></div>
+    <div class="ff-fish__stat">
+      <span>caught</span>
+      <strong data-fish-caught>—</strong>
+      <small>little victories ✧</small>
+    </div>
+    <div class="ff-fish__stat">
+      <span>still missing</span>
+      <strong data-fish-missing>—</strong>
+      <small>future adventures ♡</small>
+    </div>
+    <div class="ff-fish__stat">
+      <span>total big fish</span>
+      <strong data-fish-total>—</strong>
+      <small>the whole pond</small>
+    </div>
   </div>
 
   <div class="ff-fish__progress">
-    <div class="ff-fish__progress-head"><strong>✦ the big fish journey</strong><span data-fish-percent>—</span></div>
-    <div class="ff-fish__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Big fish caught"><div data-fish-bar></div></div>
-    <div class="ff-fish__progress-foot"><span data-fish-sync>Waiting for Aggro's first sync…</span><span data-fish-updated>Forecasts not checked yet</span></div>
+    <div class="ff-fish__progress-head">
+      <strong>✦ the big fish journey</strong>
+      <span data-fish-percent>—</span>
+    </div>
+    <div class="ff-fish__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Big fish caught">
+      <div data-fish-bar></div>
+    </div>
+    <div class="ff-fish__progress-foot">
+      <span data-fish-sync>Waiting for Aggro's first sync…</span>
+      <span data-fish-updated>Collection status</span>
+    </div>
   </div>
 
   <div class="ff-fish__status" role="status" data-fish-status>Connecting to the fishing pond… ♡</div>
 
-  <div class="ff-fish__views" role="group" aria-label="Fishing diary views">
-    <button type="button" data-fish-view="windows" aria-pressed="true">🎣 Still to Catch</button>
-    <button type="button" data-fish-view="caught" aria-pressed="false">💗 My Catches ♡</button>
-  </div>
-
-  <div data-fish-windows>
-  <div class="ff-fish__tools">
-    <div class="ff-fish__tabs" role="group" aria-label="Filter fish windows">
-      <button type="button" data-fish-filter="all" aria-pressed="true">All windows</button>
-      <button type="button" data-fish-filter="now" aria-pressed="false">🫧 Catchable now</button>
-      <button type="button" data-fish-filter="soon" aria-pressed="false">🌙 Coming up</button>
-      <button type="button" data-fish-filter="eyes" aria-pressed="false">✨ Fish Eyes</button>
-    </div>
-    <label class="ff-fish__search"><span class="ff-fish__sr">Search fish</span><input type="search" data-fish-search placeholder="Search for a fish… ♡" autocomplete="off"></label>
-    <button type="button" class="ff-fish__refresh" data-fish-refresh>↻ Refresh</button>
-  </div>
-
-  <div class="ff-fish__resultline"><span data-fish-resultcount>Waiting for forecasts…</span><span>Times shown in Scotland · UK local time</span></div>
-  <div class="ff-fish__grid" data-fish-list aria-live="polite">
-    <p class="ff-fish__empty">🐟 The fish are hiding while I connect to Eorzea…</p>
-  </div>
-  </div>{# /data-fish-windows #}
-
-  <section data-fish-caught-panel hidden aria-label="Aggro's caught big fish">
+  <section data-fish-caught-panel aria-label="Aggro's caught big fish">
     <div class="ff-fish__caught-header">
-      <div><span class="ff-fish__eyebrow">✦ little victories ✦</span><h2>💗 My Catches ♡</h2>
-      <p>Every big fish Aggro has already caught, from the same in-game sync.</p></div>
+      <div>
+        <span class="ff-fish__eyebrow">✦ little victories ✦</span>
+        <h2>💗 My Catches ♡</h2>
+        <p>Every big fish Aggro has already caught, from the in-game fishing log.</p>
+      </div>
       <span class="ff-fish__caught-meta" data-fish-caught-meta>Syncing with Eorzea…</span>
     </div>
+
     <div class="ff-fish__caught-filters">
-      <label><span class="ff-fish__sr">Search caught fish</span><input data-fish-caught-search type="search" placeholder="Search my catches… ♡" autocomplete="off"></label>
-      <label><span class="ff-fish__sr">Expansion</span><select data-fish-caught-expansion hidden><option value="">Every expansion</option></select></label>
-      <label><span class="ff-fish__sr">Sort catches</span><select data-fish-caught-sort><option value="name">A → Z</option><option value="reverse">Z → A</option><option value="id">Item ID</option></select></label>
+      <label>
+        <span class="ff-fish__sr">Search caught fish</span>
+        <input data-fish-caught-search type="search" placeholder="Search my catches… ♡" autocomplete="off">
+      </label>
+      <label>
+        <span class="ff-fish__sr">Expansion</span>
+        <select data-fish-caught-expansion hidden>
+          <option value="">Every expansion</option>
+        </select>
+      </label>
+      <label>
+        <span class="ff-fish__sr">Sort catches</span>
+        <select data-fish-caught-sort>
+          <option value="name">A → Z</option>
+          <option value="reverse">Z → A</option>
+          <option value="id">Item ID</option>
+        </select>
+      </label>
       <button type="button" class="ff-fish__caught-retry" data-fish-caught-retry>↻ Retry details</button>
     </div>
+
     <p class="ff-fish__resultline" data-fish-caught-resultcount>Waiting for caught fish…</p>
+
     <div class="ff-fish__catch-grid" data-fish-caught-grid aria-live="polite">
-      <p class="ff-fish__empty">🐟 Waiting for Aggro’s catches ♡</p>
+      <p class="ff-fish__empty">🐟 Waiting for Aggro's catches ♡</p>
     </div>
   </section>
-  <footer class="ff-fish__foot">♡ Synced automatically from Aggro's Fishing Log · Forecasts are approximate opportunities; check bait, prerequisites and weather in-game.</footer>
+
+  <footer class="ff-fish__foot">
+    ♡ Synced automatically from Aggro's Fishing Log · Fish names, descriptions and icons are looked up through XIVAPI
+  </footer>
 </section>
+
 <script src="/assets/js/shrines/ffxiv/fish.js" defer></script>
 <script src="/assets/js/shrines/ffxiv/fish-caught.js" defer></script>
