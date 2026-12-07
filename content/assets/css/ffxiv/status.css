@@ -1,0 +1,25 @@
+/* Live online status card • scoped to .ff-status, colours match FroggyFish. */
+.ff-status {
+  --ffs-rose: var(--ffxiv-pink, #ad5279);
+  --ffs-text: var(--ffxiv-ink, #543449);
+  --ffs-sub: #7d6173;
+  --ffs-stroke: rgba(170,96,133,.23);
+  --ffs-dot: #c9b3bf;
+  display: flex; align-items: center; gap: 1rem;
+  max-width: 1150px; margin: 1.35rem auto 0; padding: 1rem 1.2rem;
+  border: 1px solid var(--ffs-stroke); border-radius: 20px;
+  background: linear-gradient(125deg,#fff5fa,#fffafb 55%,#f5faef);
+  box-shadow: 0 10px 28px rgba(110,67,93,.09);
+  color: var(--ffs-text); font: inherit;
+}
+.ff-status *, .ff-status *::before { box-sizing: border-box; }
+.ff-status[data-state="online"] { --ffs-dot: #6fae63; border-color: #b8d6ad; background: radial-gradient(circle at 94% 10%,rgba(203,228,189,.7),transparent 50%), linear-gradient(125deg,#f5fced,#fffafc); }
+.ff-status__dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ffs-dot); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ffs-dot) 22%, transparent); }
+.ff-status[data-state="online"] .ff-status__dot { animation: ff-status-pulse 2.4s ease-in-out infinite; }
+.ff-status__body { min-width: 0; }
+.ff-status__eyebrow { display: block; color: var(--ffs-rose); font-size: .76rem; letter-spacing: .085em; font-weight: 750; text-transform: lowercase; }
+.ff-status__headline { margin: .15rem 0 0; font-size: 1.12rem; font-weight: 800; line-height: 1.35; }
+.ff-status__detail { margin: .2rem 0 0; color: var(--ffs-sub); font-size: .86rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ff-status__hello { margin: .35rem 0 0; color: var(--ffs-rose); font-size: .86rem; font-weight: 750; }
+@keyframes ff-status-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--ffs-dot) 8%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .ff-status[data-state="online"] .ff-status__dot { animation: none; } }

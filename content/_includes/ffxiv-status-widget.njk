@@ -1,0 +1,13 @@
+{# "Am I in Eorzea right now?" card. Live data from the froggy-status Worker,
+   which the FrogStatus Dalamud plugin updates. Works without a site rebuild. #}
+<link rel="stylesheet" href="/assets/css/ffxiv/status.css">
+<section class="ff-status" data-ff-status data-api="https://froggy-status.theonlyfrogs.workers.dev/api/status" data-state="loading" aria-label="Live FFXIV online status">
+  <span class="ff-status__dot" aria-hidden="true"></span>
+  <div class="ff-status__body">
+    <span class="ff-status__eyebrow">✦ live from Eorzea ✦</span>
+    <p class="ff-status__headline" data-status-headline aria-live="polite">Checking if I'm online…</p>
+    <p class="ff-status__detail" data-status-detail hidden></p>
+    <p class="ff-status__hello" data-status-hello hidden>If you see me, come say hello! ♡</p>
+  </div>
+</section>
+<script src="/assets/js/shrines/ffxiv/status.js" defer></script>
