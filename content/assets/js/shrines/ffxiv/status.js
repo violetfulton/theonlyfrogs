@@ -27,7 +27,7 @@
     }
     const where = [s.world && s.dataCenter ? `${s.world} (${s.dataCenter})` : s.world, s.activity === "in a duty" ? null : s.zone].filter(Boolean).join(" · ");
     const who = [s.job, s.level ? `Lv ${s.level}` : null].filter(Boolean).join(" ");
-    const doing = ACTIVITY[s.activity];
+    const doing = s.activity === "in a duty" && s.duty ? `⚔️ in ${s.duty}` : ACTIVITY[s.activity];
     return {
       state: "online",
       headline: s.name ? `${s.name} is online!` : "I'm online in FFXIV!",
