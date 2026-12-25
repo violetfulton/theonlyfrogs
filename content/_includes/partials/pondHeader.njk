@@ -12,12 +12,12 @@
 ] %}
 <header class="bx top">
   <div class="stars title">
-    <img src="/assets/imgs/pond/frog-mascot.png" alt="" width="84" height="80">
+    <img class="px" src="/assets/imgs/pond/frog-mascot.gif" alt="" width="88" height="86">
     <div>
       {% if page.url == "/" %}<h1 class="logo">TheOnlyFrogs</h1>{% else %}<a class="logo" href="/">TheOnlyFrogs</a>{% endif %}
       <p>~ a cosy lilypad on the personal web ~</p>
     </div>
-    <img class="flip" src="/assets/imgs/pond/frog-mascot.png" alt="" width="84" height="80">
+    <img class="px flip" src="/assets/imgs/pond/frog-mascot.gif" alt="" width="88" height="86">
   </div>
   <nav aria-label="Main">
     {% for item in pondNav %}<a href="{{ item.href }}"{% if item.href == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% if not loop.last %}<i aria-hidden="true">|</i>{% endif %}{% endfor %}
