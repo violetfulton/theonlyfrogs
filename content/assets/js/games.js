@@ -13,15 +13,21 @@
   // same naming as content/_scripts/fetchGameCovers.mjs
   const slug = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+  // so "Legend of Zelda: X [Nintendo Selects]" still finds "The Legend of Zelda: X"
+  const loose = (title) => slug(title.replace(/\[.*?\]/g, "")).replace(/-(s|t|re|ll)(?=-|$)/g, "$1").replace(/^the-/, "");
+
   try {
     const [shelfRes, coverRes] = await Promise.all([fetch(`/api/games?shelf=${shelf.dataset.games}`), fetch("/games/covers.json")]);
     if (!shelfRes.ok) throw new Error(`shelf ${shelfRes.status}`);
     const { games } = await shelfRes.json();
     const covers = coverRes.ok ? await coverRes.json() : {};
-    const coverFor = ({ title, platform }) => {
-      const end = `--${slug(title)}`;
-      return covers[slug(platform) + end] || covers[Object.keys(covers).find((key) => key.endsWith(end))];
-    };
+    const byTitle = new Map(); // any console will do if there's no cover for the right one
+    for (const [key, file] of Object.entries(covers)) {
+      const [platform, title] = key.split(/--(.*)/);
+      byTitle.set(loose(title), file);
+      byTitle.set(`${platform}--${loose(title)}`, file);
+    }
+    const coverFor = ({ title, platform }) => covers[`${slug(platform)}--${slug(title)}`] || byTitle.get(`${slug(platform)}--${loose(title)}`) || byTitle.get(loose(title));
 
     const consoles = [...new Set(games.map((game) => game.platform))].sort();
     shelf.querySelector("[data-shelf-filter=platform]").append(...consoles.map((name) => new Option(name)));

@@ -38,21 +38,12 @@ function kebab(value) {
     .replace(/^-+|-+$/g, "");
 }
 
-function normaliseTitle(value) {
-  return text(value)
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[™®©]/g, "")
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function identityKey(title, platform) {
   return `${kebab(platform)}--${kebab(title)}`;
 }
+
+// so "Legend of Zelda: X [Nintendo Selects]" still finds "The Legend of Zelda: X"
+const loose = (title) => kebab(title.replace(/\[.*?\]/g, "")).replace(/-(s|t|re|ll)(?=-|$)/g, "$1").replace(/^the-/, "");
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -123,11 +114,13 @@ async function apiGet(endpoint, params = {}) {
 }
 
 async function searchGame(title) {
-  const results = await apiGet(`/search/autocomplete/${encodeURIComponent(title)}`);
+  const results = await apiGet(`/search/autocomplete/${encodeURIComponent(title.replace(/\[.*?\]/g, "").trim())}`);
   if (!Array.isArray(results) || !results.length) return null;
 
-  const wanted = normaliseTitle(title);
-  return results.find((game) => normaliseTitle(game?.name) === wanted) ?? null;
+  const wanted = loose(title);
+  return results.find((game) => loose(text(game?.name)) === wanted)
+    ?? results.find((game) => loose(text(game?.name)).startsWith(`${wanted}-`))
+    ?? null;
 }
 
 async function getPortraitGrids(gameId) {
@@ -220,6 +213,8 @@ async function main() {
   console.log(`🎮 Found ${games.size} games on the shelves.`);
 
   const manifest = readManifest();
+  // /games/ borrows a cover from another console when the title matches, so those don't need fetching
+  const saved = new Set(Object.keys(manifest).filter((key) => key !== "_meta").map((key) => loose(key.split(/--(.*)/)[1])));
   let fetched = 0;
   let skipped = 0;
   let unresolved = 0;
@@ -227,6 +222,10 @@ async function main() {
 
   for (const game of games.values()) {
     const existing = manifest[game.key];
+    if (!REFRESH && !existing && saved.has(loose(game.title))) {
+      skipped++;
+      continue;
+    }
     const existingDiskFile = existing?.image?.startsWith(`${PUBLIC_COVER_DIR}/`)
       ? path.join(COVER_DIR, existing.image.slice(`${PUBLIC_COVER_DIR}/`.length))
       : null;
@@ -276,6 +275,7 @@ async function main() {
         sourceImage: grid.url,
       };
 
+      saved.add(loose(game.title));
       writeManifest(manifest);
       fetched++;
       console.log(`↓ ${game.title} (${game.platform}) — ${downloaded.publicPath}`);
