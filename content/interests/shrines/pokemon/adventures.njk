@@ -31,13 +31,13 @@ permalink: /shrines/pokemon/adventures/
       <li><img class="px" src="{{ hunt.shinyImage }}" alt="" width="96" height="96" loading="lazy"><div><b class="lit">{{ hunt.species }}{% if hunt.form %} ({{ hunt.form }}){% endif %}</b><br>{{ hunt.game }}{% if hunt.method %}, {{ hunt.method }}{% endif %}<br>{{ hunt.status }}{% if hunt.encounters %}, {{ hunt.encounters }} encounters{% endif %}{% if hunt.notes %}<br>{{ hunt.notes }}{% endif %}</div></li>
       {% endfor %}
     </ul>
-    {% else %}<p>nothing at the moment. the tall grass is very quiet...</p>{% endif %}
+    {% else %}<div class="quiet"><img class="px" src="/assets/imgs/pokemon/graphics/balldrop.gif" alt="" width="150" height="81" loading="lazy"><p>nothing at the moment. the tall grass is very quiet...</p></div>{% endif %}
   </div>
 </section>
 
 <section class="bx" id="ribbons">
   <h2 class="hd">Ribbons + little victories</h2>
-  <div class="in"><ul class="rows two">
+  <div class="in"><p class="center"><img src="/assets/imgs/pokemon/graphics/glowstickpika.gif" alt="" width="203" height="118" loading="lazy"></p><ul class="rows two">
     {% for record in pokemon.records %}
     <li>{% if record.image %}<img class="px" src="{{ record.image }}" alt="" width="96" height="96" loading="lazy">{% else %}<img src="/assets/imgs/pokemon/graphics/ribbon-sticker.webp" alt="" width="70" loading="lazy">{% endif %}<div><b class="lit">{{ record.title }}</b><br>{{ record.game }}{% if record.date %}, {{ record.date | day }}{% endif %}{% if record.description %}<br>{{ record.description }}{% endif %}</div></li>
     {% endfor %}

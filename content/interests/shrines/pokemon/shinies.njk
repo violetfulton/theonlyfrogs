@@ -11,6 +11,7 @@ permalink: /shrines/pokemon/shinies/
       <div><label for="pc-game">Game</label><select id="pc-game"><option value="">all of them</option>{% for game, mons in pokemon.captures | groupby("originGame") %}<option>{{ game }}</option>{% endfor %}</select></div>
     </form>
     <div class="pc">
+      <div class="pc-side">
       <div class="win summary" data-pc-summary aria-live="polite" hidden>
         <div class="summary-art"><img class="px" alt="" src="data:," width="144" height="144" data-mon="image"></div>
         <div>
@@ -20,6 +21,8 @@ permalink: /shrines/pokemon/shinies/
           <table data-mon="facts"></table>
           <p class="note" data-mon="notes"></p>
         </div>
+      </div>
+      <img class="pc-buddy" src="/assets/imgs/pokemon/graphics/shinybulba.gif" alt="" width="101" height="110" loading="lazy">
       </div>
       <div class="boxes" data-pc-boxes>
         {% for box in pokemon.captures | batch(30) %}

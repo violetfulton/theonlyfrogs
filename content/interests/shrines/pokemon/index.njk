@@ -4,8 +4,13 @@ permalink: /shrines/pokemon/
 ---
 <section class="bx">
   <div class="in stars center">
-    <h1 class="poke-logo"><img src="/assets/imgs/pokemon/pokemon-logo.png" alt="Pokemon Shrine by TheOnlyFrogs" width="437" height="149"></h1>
+    <div class="poke-top">
+      <img class="px" src="/assets/imgs/pokemon/graphics/bulbatransparent.gif" alt="" width="117" height="120">
+      <h1 class="poke-logo"><img src="/assets/imgs/pokemon/pokemon-logo.png" alt="Pokemon Shrine by TheOnlyFrogs" width="437" height="149"></h1>
+      <img src="/assets/imgs/pokemon/graphics/pikawalk.gif" alt="" width="105" height="120">
+    </div>
     <p>shiny hunts, save files, favourites and far too many plushies. pick a page and have a wander through the tall grass!</p>
+    <p><img class="px" src="/assets/imgs/pokemon/graphics/onlinepokemon.gif" alt="Pokémon Online" width="89" height="34"></p>
   </div>
 </section>
 {% include "partials/pokeNav.njk" %}
@@ -29,7 +34,7 @@ permalink: /shrines/pokemon/
     <section class="bx gr">
       <h2 class="hd">Shiny dex progress</h2>
       <div class="in">
-        <div class="bar" role="img" aria-label="{{ pokemon.stats.dexPercent }}% complete"><span style="width: {{ pokemon.stats.dexPercent }}%"></span></div>
+        {% include "partials/pokeBar.njk" %}
         <p><b class="lit">{{ pokemon.stats.dexPercent }}%</b> done. {{ pokemon.stats.unique }} different species, only {{ pokemon.stats.dexTotal - pokemon.stats.unique }} to go...</p>
         <p><a href="/shrines/pokemon/dex/">open the pokédex &raquo;</a></p>
       </div>
@@ -67,3 +72,12 @@ permalink: /shrines/pokemon/
     </section>
   </div>
 </div>
+
+<section class="bx gr">
+  <h2 class="hd">Bulba corner</h2>
+  <div class="in stars bulbas">
+    <img src="/assets/imgs/pokemon/graphics/bulbasaur-happy.gif" alt="Bulbasaur doing a massive smile" width="220" height="154" loading="lazy">
+    <img src="/assets/imgs/pokemon/graphics/bulbasaur-pokemon.gif" alt="Bulbasaur laughing on a lily pad" width="220" height="182" loading="lazy">
+    <img src="/assets/imgs/pokemon/graphics/shinybulbarun.gif" alt="A shiny Bulbasaur running" width="182" height="182" loading="lazy">
+  </div>
+</section>

@@ -6,7 +6,7 @@ permalink: /shrines/pokemon/dex/
 <section class="bx" data-dex>
   <h1 class="hd">Violet's Shiny Pokédex</h1>
   <div class="in">
-    <div class="bar" role="img" aria-label="{{ pokemon.stats.dexPercent }}% complete"><span style="width: {{ pokemon.stats.dexPercent }}%"></span></div>
+    {% include "partials/pokeBar.njk" %}
     <p><b class="lit">{{ pokemon.stats.unique }}</b> of {{ pokemon.stats.dexTotal }} shinies registered ({{ pokemon.stats.dexPercent }}%). the shadowy ones are still out there somewhere!</p>
     <div class="shelf-tools three" data-dex-tools hidden>
       <div><label for="dex-find">Find a Pokémon</label><input id="dex-find" type="search" placeholder="name or number…" autocomplete="off"></div>

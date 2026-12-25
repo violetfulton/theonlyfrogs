@@ -1,10 +1,12 @@
 /* Pokémon shrine: the pond boxes, plus some Game Boy Advance menus */
 body { background: #cdeec0 url("/assets/imgs/pokemon/graphics/meadow-tile.png") center top; }
 
-.poke-logo { margin: 0 0 8px; }
+.poke-top { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 8px; }
+.poke-logo { margin: 0; }
 .poke-logo img { height: auto; }
 .poke-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 2px; }
 .poke-nav a { padding: 8px 4px; text-align: center; color: var(--ink); background: var(--pink); }
+.poke-nav a[aria-current]::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; background: url("/assets/imgs/pokemon/graphics/pokeball.gif") center / contain no-repeat; }
 .poke-nav a:hover, .poke-nav a[aria-current] { background: var(--green); text-decoration: none; }
 
 /* light menu windows */
@@ -27,6 +29,9 @@ i.male { color: #6fb4ff; }
 .card-trainer dd { margin: 0; font-weight: bold; }
 .card-trainer p { margin: 8px 0 0; }
 
+/* the bulbasaur walks along as the dex fills up */
+.track { position: relative; padding-top: 50px; background: linear-gradient(#bfe6ff 32px, #a5dc7d 32px) top / 100% 46px no-repeat; overflow: hidden; }
+.track img { position: absolute; top: -3px; min-width: 56px; transform: translateX(-50%) scaleX(-1); }
 .bar { height: 16px; margin-bottom: 8px; padding: 2px; background: #22131d; border: 2px solid var(--green); border-radius: 9px; }
 .bar span { display: block; height: 100%; min-width: 8px; background: linear-gradient(#e4ffb8, #8fd12f); border-radius: 5px; }
 .about-table th.num { width: 50px; text-align: right; }
@@ -46,7 +51,8 @@ i.male { color: #6fb4ff; }
 
 /* PC boxes */
 .pc { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 10px; align-items: start; }
-.pc:not(:has(.summary:not([hidden]))) { grid-template-columns: 1fr; }
+.pc-side { min-width: 0; }
+.pc-buddy { display: block; margin: 8px auto 0; }
 .summary { overflow-wrap: anywhere; }
 .summary-art { margin-bottom: 8px; text-align: center; background: radial-gradient(#fff, #ffd9ec 70%); border: 2px solid #cdd6f5; }
 .summary-art img { display: block; margin: 0 auto; }
@@ -97,6 +103,13 @@ i.male { color: #6fb4ff; }
 .fave-goth .fave-in { background: #8f7cc2; }
 .fave-frog .fave-in { background: #c5ee9f; }
 
+/* little animations */
+.bulbas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
+.bulbas img { height: auto; border: 3px solid var(--green); }
+.buddies { display: flex; gap: 14px; align-items: center; justify-content: center; border-radius: 0; text-align: center; }
+.buddies img { mix-blend-mode: multiply; }
+.quiet { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+
 /* adventures + collection */
 .stack { display: grid; gap: 10px; }
 .save { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr); gap: 4px 14px; align-items: center; }
@@ -115,6 +128,9 @@ i.male { color: #6fb4ff; }
 .treasures small { display: block; font-size: 11px; color: #c9a3b8; }
 
 @media (max-width: 640px) {
+  .poke-top { flex-wrap: wrap; gap: 8px 40px; }
+  .poke-logo { order: -1; flex: 1 0 100%; }
+  .pc-buddy { display: none; }
   .poke-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pc { grid-template-columns: minmax(0, 1fr); }
   .summary { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
