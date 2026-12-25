@@ -36,6 +36,8 @@ The discs, carts and boxes on my shelf, with what I'm playing, what I've finishe
 
 The lists are two tabs, **Physical** and **Digital**, in a Google Sheet called **Froggy's Game Shelf**. Digital is only for games I've spent money on. The site reads it live, so a new row shows up on `/games/` after a few minutes with no rebuild. The sheet has to stay shared as "anyone with the link can view"; its ID is in `wrangler.jsonc`.
 
+For a game on more than one console, type them all with ` / ` between, like `PC / PlayStation 5`.
+
 Covers are saved in the repo and matched by title and console. For a game without one, run `npm run fetch:game-covers`, then commit and push.
 
 ## ✨ Pokémon shrine

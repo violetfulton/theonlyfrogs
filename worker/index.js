@@ -125,7 +125,7 @@ async function games(url, env, ctx) {
     const list = rows
       .map((row) => ({ title: cell(row, title), platform: cell(row, platform) || "Other", status: cell(row, status), favourite: /^true$/i.test(cell(row, favourite)) }))
       .filter((game) => game.title)
-      .sort((a, b) => a.title.localeCompare(b.title));
+      .sort((a, b) => a.title.replace(/^the /i, "").localeCompare(b.title.replace(/^the /i, "")));
     const answer = (seconds) => Response.json({ games: list }, { headers: { "cache-control": `public, max-age=${seconds}` } });
     ctx.waitUntil(Promise.all([cache.put(freshKey, answer(SHELF_FOR)), cache.put(savedKey, answer(30 * 86400))]));
     return json({ games: list });

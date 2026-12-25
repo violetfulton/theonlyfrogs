@@ -30,7 +30,7 @@ window.pondShelf = (shelf) => {
     const active = filters.filter((filter) => filter.value);
     for (const item of items) {
       const text = plain(`${item.dataset.title} ${item.dataset.sub} ${item.dataset.find || ""}`);
-      item.hidden = !words.every((word) => text.includes(word)) || !active.every((filter) => item.dataset[filter.dataset.shelfFilter] === filter.value);
+      item.hidden = !words.every((word) => text.includes(word)) || !active.every((filter) => item.dataset[filter.dataset.shelfFilter].split("|").includes(filter.value));
     }
     const shown = visible().length;
     count.textContent = words.length || active.length ? (shown ? `${shown} of ${items.length} found` : "nothing like that on the shelf!") : "";

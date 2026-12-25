@@ -29,11 +29,13 @@
     }
     const coverFor = ({ title, platform }) => covers[`${slug(platform)}--${slug(title)}`] || byTitle.get(`${slug(platform)}--${loose(title)}`) || byTitle.get(loose(title));
 
-    const consoles = [...new Set(games.map((game) => game.platform))].sort();
+    // a game on several consoles ("PC / PlayStation 5") shows under each one, but doesn't add its own entry to the list
+    const on = (game) => game.platform.split(" / ");
+    const consoles = [...new Set(games.filter((game) => on(game).length === 1).map((game) => game.platform))].sort();
     shelf.querySelector("[data-shelf-filter=platform]").append(...consoles.map((name) => new Option(name)));
     list.append(...games.map((game) => {
       const item = document.createElement("li");
-      Object.assign(item.dataset, { title: game.title, sub: game.platform, platform: game.platform, status: game.status, heart: game.favourite ? "yes" : "" });
+      Object.assign(item.dataset, { title: game.title, sub: game.platform, platform: on(game).join("|"), status: game.status, heart: game.favourite ? "yes" : "" });
       const card = make("div", "", "card");
       const file = coverFor(game);
       const image = make("img", "", file ? "" : "blank px");
