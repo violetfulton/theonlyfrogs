@@ -6,4 +6,6 @@ eleventyExcludeFromCollections: true
 /games/{{ shelf }} /games/ 301
 {% endfor %}{% for m in ffxivMoved %}{{ m.from }} {{ m.to }} 301
 {{ m.from | replace(r/\/$/, "") }} {{ m.to }} 301
+{% endfor %}{% for m in pokemonLegacyRedirects %}{{ m.from }} {{ m.to }} 301
+{{ m.from | replace(r/\/$/, "") }} {{ m.to }} 301
 {% endfor %}

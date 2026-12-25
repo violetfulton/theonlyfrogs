@@ -1,0 +1,11 @@
+{% set pokePages = [
+  ["/shrines/pokemon/", "shrine home"],
+  ["/shrines/pokemon/shinies/", "pc boxes"],
+  ["/shrines/pokemon/dex/", "pokédex"],
+  ["/shrines/pokemon/trainer/", "favourites"],
+  ["/shrines/pokemon/adventures/", "adventures"],
+  ["/shrines/pokemon/collection/", "collection"]
+] %}
+<nav class="bx poke-nav" aria-label="Pokémon shrine">
+  {% for link in pokePages %}<a href="{{ link[0] }}"{% if link[0] == page.url %} aria-current="page"{% endif %}>{{ link[1] }}</a>{% endfor %}
+</nav>

@@ -1,7 +1,10 @@
 export default [
   { from: "/shrines/pokemon/me/", to: "/shrines/pokemon/trainer/" },
   { from: "/shrines/pokemon/physical/", to: "/shrines/pokemon/collection/" },
-  { from: "/shrines/pokemon/hof/", to: "/shrines/pokemon/journeys/" },
+  { from: "/shrines/pokemon/hof/", to: "/shrines/pokemon/adventures/" },
+  { from: "/shrines/pokemon/journeys/", to: "/shrines/pokemon/adventures/" },
+  { from: "/shrines/pokemon/hunts/", to: "/shrines/pokemon/adventures/#hunts" },
+  { from: "/shrines/pokemon/records/", to: "/shrines/pokemon/adventures/#ribbons" },
 
   { from: "/shrines/pokemon/shinies/recent/", to: "/shrines/pokemon/shinies/" },
   { from: "/shrines/pokemon/shinies/living-dex/", to: "/shrines/pokemon/dex/" },

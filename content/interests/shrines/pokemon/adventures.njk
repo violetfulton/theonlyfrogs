@@ -1,0 +1,56 @@
+---
+title: Pokémon Adventures
+permalink: /shrines/pokemon/adventures/
+---
+{% include "partials/pokeNav.njk" %}
+<section class="bx gr" id="saves">
+  <h1 class="hd">Save files</h1>
+  <div class="in stack">
+    {% for save in pokemon.journeys %}
+    <article class="win save">
+      <div>
+        <h2>{{ "CONTINUE" if save.status == "Playing" else (save.status | upper) }}</h2>
+        <p><b>{{ save.game }}</b></p>
+        {% if save.trainer %}<p>Player: {{ save.trainer }}</p>{% endif %}
+        {% if save.started %}<p>Started: {{ save.started | day }}</p>{% endif %}
+        {% if save.finished %}<p>Finished: {{ save.finished | day }}</p>{% endif %}
+      </div>
+      {% if save.team.length %}<ul>{% for mon in save.team %}<li><img class="px" src="{{ mon.normalImage }}" alt="" width="72" height="72" loading="lazy">{{ mon.species }}</li>{% endfor %}</ul>{% endif %}
+      {% if save.notes %}<p class="note">{{ save.notes }}</p>{% endif %}
+    </article>
+    {% else %}<p>no save files yet.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="bx" id="hunts">
+  <h2 class="hd">Shiny hunts on the go</h2>
+  <div class="in">
+    {% if pokemon.hunts.length %}
+    <ul class="rows two">
+      {% for hunt in pokemon.hunts %}
+      <li><img class="px" src="{{ hunt.shinyImage }}" alt="" width="96" height="96" loading="lazy"><div><b class="lit">{{ hunt.species }}{% if hunt.form %} ({{ hunt.form }}){% endif %}</b><br>{{ hunt.game }}{% if hunt.method %}, {{ hunt.method }}{% endif %}<br>{{ hunt.status }}{% if hunt.encounters %}, {{ hunt.encounters }} encounters{% endif %}{% if hunt.notes %}<br>{{ hunt.notes }}{% endif %}</div></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p>nothing at the moment. the tall grass is very quiet...</p>{% endif %}
+  </div>
+</section>
+
+<section class="bx" id="ribbons">
+  <h2 class="hd">Ribbons + little victories</h2>
+  <div class="in"><ul class="rows two">
+    {% for record in pokemon.records %}
+    <li>{% if record.image %}<img class="px" src="{{ record.image }}" alt="" width="96" height="96" loading="lazy">{% else %}<img src="/assets/imgs/pokemon/graphics/ribbon-sticker.webp" alt="" width="70" loading="lazy">{% endif %}<div><b class="lit">{{ record.title }}</b><br>{{ record.game }}{% if record.date %}, {{ record.date | day }}{% endif %}{% if record.description %}<br>{{ record.description }}{% endif %}</div></li>
+    {% endfor %}
+  </ul></div>
+</section>
+
+{% if pokemonPhotos.recordsTotal %}
+<section class="bx gr" id="diplomas">
+  <h2 class="hd">Diplomas + proof</h2>
+  <div class="in"><ul class="polaroids">
+    {% for group in pokemonPhotos.records %}{% for photo in group.images %}
+    <li><a href="{{ photo.url }}"><img src="{{ photo.url }}" alt="" loading="lazy">{{ photo.caption }}</a></li>
+    {% endfor %}{% endfor %}
+  </ul></div>
+</section>
+{% endif %}

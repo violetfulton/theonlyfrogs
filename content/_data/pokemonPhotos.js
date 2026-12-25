@@ -78,6 +78,8 @@ function prettifyAcronyms(text) {
     .replace(/\bFrlg\b/g, "FRLG")
     .replace(/\bLgpe\b/g, "LGPE")
     .replace(/\bSv\b/g, "SV")
+    .replace(/\bUsum\b/g, "USUM")
+    .replace(/\bXy\b/g, "XY")
     .replace(/\bXd\b/g, "XD");
 }
 

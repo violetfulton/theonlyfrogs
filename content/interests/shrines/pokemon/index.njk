@@ -1,0 +1,69 @@
+---
+title: Pokémon Shrine
+permalink: /shrines/pokemon/
+---
+<section class="bx">
+  <div class="in stars center">
+    <h1 class="poke-logo"><img src="/assets/imgs/pokemon/pokemon-logo.png" alt="Pokemon Shrine by TheOnlyFrogs" width="437" height="149"></h1>
+    <p>shiny hunts, save files, favourites and far too many plushies. pick a page and have a wander through the tall grass!</p>
+  </div>
+</section>
+{% include "partials/pokeNav.njk" %}
+
+<div class="cols">
+  <div class="col side">
+    <section class="card-trainer" aria-labelledby="card">
+      <h2 id="card">Trainer Card</h2>
+      <div class="card-in">
+        <dl>
+          <div><dt>Name</dt><dd>Violet</dd></div>
+          <div><dt>Shinies</dt><dd>{{ pokemon.stats.captures }}</dd></div>
+          <div><dt>Shiny dex</dt><dd>{{ pokemon.stats.unique }} / {{ pokemon.stats.dexTotal }}</dd></div>
+          {% if pokemon.latest %}<div><dt>Last seen in</dt><dd>{{ pokemon.latest.originGame }}</dd></div>{% endif %}
+        </dl>
+        <img src="/assets/imgs/pokemon/graphics/frog-sticker.webp" alt="" width="84">
+      </div>
+      <p>Shiny hunter, collector, frog enjoyer</p>
+    </section>
+
+    <section class="bx gr">
+      <h2 class="hd">Shiny dex progress</h2>
+      <div class="in">
+        <div class="bar" role="img" aria-label="{{ pokemon.stats.dexPercent }}% complete"><span style="width: {{ pokemon.stats.dexPercent }}%"></span></div>
+        <p><b class="lit">{{ pokemon.stats.dexPercent }}%</b> done. {{ pokemon.stats.unique }} different species, only {{ pokemon.stats.dexTotal - pokemon.stats.unique }} to go...</p>
+        <p><a href="/shrines/pokemon/dex/">open the pokédex &raquo;</a></p>
+      </div>
+    </section>
+
+    <section class="bx">
+      <h2 class="hd">Where I found them</h2>
+      <table class="about-table">
+        {% for game, mons in pokemon.captures | groupby("originGame") %}<tr><td>{{ game }}</td><th class="num">{{ mons.length }}</th></tr>{% endfor %}
+      </table>
+    </section>
+  </div>
+
+  <div class="col wide">
+    {% if pokemon.latest %}{% set mon = pokemon.latest %}
+    <section class="bx">
+      <h2 class="hd">★ Newest shiny ★</h2>
+      <div class="in battle">
+        <div class="battle-field"><img class="px" src="{{ mon.image }}" alt="Shiny {{ mon.species }}" width="192" height="192"></div>
+        <div class="win">
+          <p>Gotcha! <b>{{ mon.nickname or mon.species }}</b> was caught{% if mon.ball %} in {{ "an" if mon.ball[0] in "AEIOU" else "a" }} {{ mon.ball }}{% endif %}!</p>
+          <p>{{ mon.originGame }}{% if mon.location %}, {{ mon.location }}{% endif %}{% if mon.caughtDate %}, {{ mon.caughtDate | day }}{% endif %}</p>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="bx gr">
+      <h2 class="hd"><a class="more" href="/shrines/pokemon/shinies/">all {{ pokemon.stats.captures }}</a>Fresh from the grass</h2>
+      <ul class="party">
+        {% for mon in pokemon.captures.slice(1, 7) %}
+        <li><img class="px" src="{{ mon.image }}" alt="" width="72" height="72" loading="lazy"><div><b>{{ mon.nickname or mon.species }}</b> <i class="{{ mon.gender | lower }}">{{ "♀" if mon.gender == "Female" else ("♂" if mon.gender == "Male" else "") }}</i><span>{{ mon.originGame }}</span></div></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+---
+title: PC Boxes
+permalink: /shrines/pokemon/shinies/
+---
+{% include "partials/pokeNav.njk" %}
+<section class="bx gr" data-pc>
+  <h1 class="hd">Violet's PC</h1>
+  <div class="in">
+    <form class="shelf-tools" role="search" data-pc-tools hidden>
+      <div><label for="pc-find">Find a shiny</label><input id="pc-find" type="search" placeholder="name, ball, nature, place…" autocomplete="off"></div>
+      <div><label for="pc-game">Game</label><select id="pc-game"><option value="">all of them</option>{% for game, mons in pokemon.captures | groupby("originGame") %}<option>{{ game }}</option>{% endfor %}</select></div>
+    </form>
+    <div class="pc">
+      <div class="win summary" data-pc-summary aria-live="polite" hidden>
+        <div class="summary-art"><img class="px" alt="" src="data:," width="144" height="144" data-mon="image"></div>
+        <div>
+          <p><span data-mon="number"></span> <b class="shiny">★ shiny</b></p>
+          <h2><span data-mon="name"></span> <i data-mon="gender"></i></h2>
+          <p data-mon="species"></p>
+          <table data-mon="facts"></table>
+          <p class="note" data-mon="notes"></p>
+        </div>
+      </div>
+      <div class="boxes" data-pc-boxes>
+        {% for box in pokemon.captures | batch(30) %}
+        <section class="box wall{{ loop.index0 % 5 }}" data-box>
+          <h2><button type="button" data-pc-step="-1" aria-label="Previous box" hidden>◀</button><span>Box {{ loop.index }}</span><button type="button" data-pc-step="1" aria-label="Next box" hidden>▶</button></h2>
+          <ul>
+            {% for mon in box %}
+            {% set facts = [["Game", mon.originGame], ["Met at", mon.location], ["Caught", mon.caughtDate | day], ["How", mon.method], ["Event", mon.event], ["Ball", mon.ball], ["Nature", mon.nature], ["Odds", mon.odds], ["Encounters", mon.encounters], ["Mark", mon.markRibbon]] %}
+            <li><button type="button" title="{{ mon.nickname or mon.species }}" data-game="{{ mon.originGame }}" data-gender="{{ mon.gender }}" data-number="No. {{ mon.dexDisplay }}" data-name="{{ mon.nickname or mon.species }}" data-species="{{ mon.form }}{% if mon.form and mon.nickname %} {% endif %}{% if mon.nickname %}{{ mon.species }}{% elif mon.form %} form{% endif %}" data-notes="{{ mon.notes }}" data-facts="{{ facts | dump }}"><img class="px" src="{{ mon.image }}" alt="{{ mon.nickname or mon.species }}" width="96" height="96" loading="lazy"></button></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+        <section class="box wall0" data-results hidden><h2><span data-results-title></span></h2><ul></ul></section>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/assets/js/shrines/pokemon.js" defer></script>

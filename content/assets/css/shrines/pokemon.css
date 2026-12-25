@@ -1,0 +1,127 @@
+/* Pokémon shrine: the pond boxes, plus some Game Boy Advance menus */
+body { background: #cdeec0 url("/assets/imgs/pokemon/graphics/meadow-tile.png") center top; }
+
+.poke-logo { margin: 0 0 8px; }
+.poke-logo img { height: auto; }
+.poke-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 2px; }
+.poke-nav a { padding: 8px 4px; text-align: center; color: var(--ink); background: var(--pink); }
+.poke-nav a:hover, .poke-nav a[aria-current] { background: var(--green); text-decoration: none; }
+
+/* light menu windows */
+.win { padding: 10px 12px; color: #3a2a34; background: #fffaf5; border: 3px solid #6c7fc4; border-radius: 8px; box-shadow: inset 0 0 0 2px #cdd6f5; }
+.win h2 { margin: 0 0 4px; font-size: 14px; color: #a32c66; }
+.win p { margin: 0 0 3px; }
+.note { font-style: italic; }
+.note:empty { display: none; }
+i.female, i.male { font-style: normal; font-weight: bold; }
+i.female { color: #ff7dbb; }
+i.male { color: #6fb4ff; }
+
+.card-trainer { padding: 8px 12px 10px; color: #3a2a34; background: linear-gradient(135deg, #ffd3e8 50%, #ffc1de 50%); border: 3px solid #c2417f; border-radius: 10px; box-shadow: inset 0 0 0 2px #fff; }
+.card-trainer h2 { margin: 0 -4px 6px; padding: 2px 8px; font: 700 20px "Pixelify Sans", Verdana, sans-serif; color: #fff; background: #c2417f; border-radius: 5px; }
+.card-in { display: flex; gap: 8px; align-items: center; }
+.card-in img { flex: none; height: auto; }
+.card-trainer dl { flex: 1; min-width: 0; margin: 0; }
+.card-trainer dl div { padding: 3px 0; border-bottom: 2px dotted #d9709f; }
+.card-trainer dt { font-size: 11px; color: #8a2458; }
+.card-trainer dd { margin: 0; font-weight: bold; }
+.card-trainer p { margin: 8px 0 0; }
+
+.bar { height: 16px; margin-bottom: 8px; padding: 2px; background: #22131d; border: 2px solid var(--green); border-radius: 9px; }
+.bar span { display: block; height: 100%; min-width: 8px; background: linear-gradient(#e4ffb8, #8fd12f); border-radius: 5px; }
+.about-table th.num { width: 50px; text-align: right; }
+
+/* newest shiny */
+.battle { padding: 0; }
+.battle-field { text-align: center; background: linear-gradient(#bfe6ff 0 45%, #e8f7c8 45% 62%, #bfe78f 62%); }
+.battle-field img { display: block; margin: 0 auto; }
+.battle .win { margin: 6px; }
+
+.party { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; margin: 0; padding: 8px; list-style: none; }
+.party li { display: flex; gap: 6px; align-items: center; min-width: 0; padding-right: 8px; color: #fff; background: linear-gradient(#5f86c9 50%, #4a6fb3 50%); border: 2px solid #fff; border-radius: 10px 3px 10px 3px; }
+.party img { flex: none; }
+.party span { display: block; }
+.party i.female { color: #ffc1de; }
+.party i.male { color: #cfe6ff; }
+
+/* PC boxes */
+.pc { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 10px; align-items: start; }
+.pc:not(:has(.summary:not([hidden]))) { grid-template-columns: 1fr; }
+.summary { overflow-wrap: anywhere; }
+.summary-art { margin-bottom: 8px; text-align: center; background: radial-gradient(#fff, #ffd9ec 70%); border: 2px solid #cdd6f5; }
+.summary-art img { display: block; margin: 0 auto; }
+.summary h2 { font-size: 18px; }
+.summary i { font-style: normal; }
+.shiny { color: #b06a00; }
+.summary table { width: 100%; margin: 6px 0; border-collapse: collapse; }
+.summary th, .summary td { padding: 3px 4px; text-align: left; vertical-align: top; border-bottom: 1px dotted #b9a6b1; }
+.summary th { color: #5a68a8; white-space: nowrap; width: 1%; }
+.boxes { display: grid; gap: 10px; min-width: 0; }
+.box { padding: 8px; border: 3px solid #fff; border-radius: 10px; }
+.box h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 auto 8px; padding: 2px 4px; max-width: 320px; min-height: 36px; font: 700 18px "Pixelify Sans", Verdana, sans-serif; color: #3a2a34; background: #fffaf5; border: 2px solid rgba(58, 42, 52, .5); border-radius: 6px; }
+.box h2 span { flex: 1; text-align: center; }
+.box h2 button { width: 40px; height: 32px; font-size: 14px; color: #fff; background: #c2417f; border: 0; border-radius: 4px; cursor: pointer; }
+.box ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: 0; }
+.box li { padding: 0; background: none; }
+.box li button { display: block; width: 100%; padding: 0; background: none; border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+.box li button:hover { background: rgba(255, 255, 255, .5); }
+.box li button[aria-pressed="true"] { background: rgba(255, 255, 255, .7); border-color: #c2417f; }
+.box li img { display: block; width: 100%; height: auto; }
+.wall0 { background: radial-gradient(rgba(255, 255, 255, .5) 3px, transparent 4px) 0 0 / 28px 28px, linear-gradient(#c5ee9f, #9fdc78); }
+.wall1 { background: repeating-linear-gradient(-8deg, rgba(255, 255, 255, .45) 0 5px, transparent 5px 26px), linear-gradient(#9fdcf5 60%, #f7e3ab 60%); }
+.wall2 { background: radial-gradient(#fff 2px, transparent 3px) 0 0 / 34px 34px, radial-gradient(#fff 1px, transparent 2px) 17px 17px / 34px 34px, linear-gradient(#a58fd6, #6f62b5); }
+.wall3 { background: conic-gradient(#ffd9ec 25%, #ffc1de 0 50%, #ffd9ec 0 75%, #ffc1de 0) 0 0 / 36px 36px; }
+.wall4 { background: repeating-linear-gradient(45deg, #fff1b8 0 12px, #ffe390 12px 24px); }
+
+/* dex + favourites */
+.gen { margin: 12px 0 6px; font: 700 20px "Pixelify Sans", Verdana, sans-serif; color: var(--link); }
+.in .dex, .dex { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.dex li, .in .dex li { min-width: 0; padding: 4px 2px; text-align: center; background: #22131d; overflow-wrap: anywhere; }
+.dex img { display: block; width: 72px; height: 72px; margin: 0 auto; }
+.dex b, .dex small { display: block; font-size: 11px; }
+.dex small { color: #c9a3b8; }
+.dex .caught { background: #3a1a2c; box-shadow: inset 0 0 0 1px var(--pink); }
+.dex .caught b { color: var(--link); }
+.dex .missing img { filter: brightness(0) invert(.38); }
+.dex .missing b { font-weight: normal; color: #c9a3b8; }
+[data-dex] [hidden], [data-pc] [hidden] { display: none; }
+
+.faves { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; align-items: start; }
+.fave-in { padding: 10px; }
+.fave-in .dex li { color: #3a2a34; background: rgba(255, 255, 255, .72); }
+.fave-in .dex .sticker { display: flex; align-items: center; background: none; }
+.fave-in .sticker img { height: auto; }
+.fave-in .dex small { color: #6b4458; }
+.fave-pink .fave-in { background: #ffd3e8; }
+.fave-cute .fave-in { background: #fff1b8; }
+.fave-goth .fave-in { background: #8f7cc2; }
+.fave-frog .fave-in { background: #c5ee9f; }
+
+/* adventures + collection */
+.stack { display: grid; gap: 10px; }
+.save { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr); gap: 4px 14px; align-items: center; }
+.save h2 { font: 700 20px "Pixelify Sans", Verdana, sans-serif; }
+.win ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.win li { padding: 0; width: 82px; text-align: center; font-size: 11px; background: #ffe6f2; border-radius: 6px; }
+.win li img { display: block; margin: 0 auto; }
+.save .note { grid-column: 1 / -1; }
+.in .polaroids, .in .treasures { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 0; }
+.in .polaroids li, .in .treasures li { min-width: 0; padding: 0; text-align: center; background: none; }
+.polaroids a { display: block; padding: 8px 8px 10px; color: #3a2a34; background: #fffaf5; }
+.polaroids img { display: block; width: 100%; height: 150px; margin-bottom: 8px; object-fit: cover; }
+.treasures span { display: flex; align-items: center; justify-content: center; height: 170px; margin-bottom: 5px; padding: 8px; border: 2px solid #c9a3b8; }
+.treasures a:hover span { border-color: var(--green-lit); }
+.treasures img { max-width: 100%; max-height: 100%; }
+.treasures small { display: block; font-size: 11px; color: #c9a3b8; }
+
+@media (max-width: 640px) {
+  .poke-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pc { grid-template-columns: minmax(0, 1fr); }
+  .summary { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
+  .summary-art { align-self: start; }
+  .summary-art img { width: 100%; height: auto; }
+  .box { padding: 6px 2px; }
+  .save { grid-template-columns: minmax(0, 1fr); }
+  .in .polaroids, .in .treasures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treasures span { height: 140px; }
+}

@@ -23,7 +23,7 @@ It changes constantly because that is half the fun.
 | [Home](https://theonlyfrogs.com/) | A little overview of me and whatever currently has my attention |
 | [Currently](https://theonlyfrogs.com/interests/now/) | Playing, watching, listening, and other current interests |
 | [Games](https://theonlyfrogs.com/games/) | The physical games on my shelf, plus a [digital shelf](https://theonlyfrogs.com/games/digital/) for ones I paid for |
-| [Pokémon](https://theonlyfrogs.com/shrines/pokemon/) | Shinies, hunts, journeys, collection goals, and little victories |
+| [Pokémon](https://theonlyfrogs.com/shrines/pokemon/) | PC boxes, shiny Pokédex, favourites, adventures, and my collection |
 | [Animal Crossing](https://theonlyfrogs.com/shrines/animalcrossing/) | City Folk, New Leaf, and New Horizons |
 | [Final Fantasy XIV](https://lalafell.co.uk) | Aggro's achievements, wardrobe, trophy house, collections, and fishing |
 | [Sofi](https://theonlyfrogs.com/sofi/) | My searchable card cabinet |
@@ -47,7 +47,7 @@ A home for shiny hunting and the very important business of collecting little cr
 - Trainer profile and shiny diary
 - Dex lists and collection progress
 - Current hunts and game journeys
-- Physical collection / Poké Shelf
+- Physical collection
 - Records and little victories
 - Favourite themes, including pink, cute, goth / witchy, and frogs
 
