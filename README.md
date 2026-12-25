@@ -22,7 +22,7 @@ It changes constantly because that is half the fun.
 | --- | --- |
 | [Home](https://theonlyfrogs.com/) | A little overview of me and whatever currently has my attention |
 | [Currently](https://theonlyfrogs.com/interests/now/) | Playing, watching, listening, and other current interests |
-| [Games](https://theonlyfrogs.com/games/) | Game library, platform pages, activity, and physical collection data |
+| [Games](https://theonlyfrogs.com/games/) | The physical games on my shelf |
 | [Pokémon](https://theonlyfrogs.com/shrines/pokemon/) | Shinies, hunts, journeys, collection goals, and little victories |
 | [Animal Crossing](https://theonlyfrogs.com/shrines/animalcrossing/) | City Folk, New Leaf, and New Horizons |
 | [Final Fantasy XIV](https://lalafell.co.uk) | Aggro's achievements, wardrobe, trophy house, collections, and fishing |
@@ -32,11 +32,11 @@ It changes constantly because that is half the fun.
 
 ## 🎮 games
 
-My game pages bring together library information, play activity, platform views, and a separate physical collection.
+The discs, carts and boxes on my shelf, with what I'm playing, what I've finished, and my favourites.
 
-Playnite exports provide library and activity data. Physical ownership is maintained separately through a CSV sheet: having something in Playnite doesn't automatically mean I own a physical copy.
+The list is a Google Sheet called **Froggy's Game Shelf**. The site reads it live, so a new row shows up on `/games/` after a few minutes with no rebuild. The sheet has to stay shared as "anyone with the link can view"; its ID is in `wrangler.jsonc`.
 
-Covers and metadata use local data and caches where available. There are Nintendo, PlayStation, PC, and older-platform corners to get lost in.
+Covers are saved in the repo and matched by title and console. For a game without one, run `npm run fetch:game-covers`, then commit and push.
 
 ## ✨ Pokémon shrine
 
@@ -105,9 +105,8 @@ Integrations vary by page and configuration:
 | --- | --- |
 | Music | Last.fm |
 | CDs | Discogs |
-| Game library and activity | Playnite exports and Steam |
-| Physical games | CSV sheet, with cover / metadata helpers |
-| Game metadata | TheGamesDB and local caches |
+| Game activity | Steam |
+| Physical games | Google Sheet, with covers from SteamGridDB |
 | Watching and physical-media data | Simkl loaders; TMDb metadata where configured |
 | Anime | MyAnimeList |
 | Retro achievements | RetroAchievements |
@@ -128,7 +127,7 @@ Source paths and public URLs aren't always the same: templates use `permalink` t
 | `content/assets/` | CSS, JavaScript, images, and other assets |
 | `content/interests/games/` | Game pages |
 | `content/interests/shrines/` | Pokémon, Animal Crossing, and other shrines |
-| `worker/`, `migrations/` | Guestbook and visitor counter |
+| `worker/`, `migrations/` | Guestbook, visitor counter and game shelf |
 | `content/interests/sofi/` | Sofi pages and generated card-data endpoint |
 | `content/pages/` | About, statuses, wishlist, and other personal pages |
 | `content/index.njk` | Homepage |
@@ -178,7 +177,7 @@ Run these from the project folder:
 | `npm run build:fresh` | Refresh Discogs, then build the site |
 | `npm run fetch:discogs` | Refresh Discogs collection data |
 | `npm run fetch:accf-ra` | Refresh City Folk RetroAchievements data |
-| `npm run fetch:game-covers` | Run the game-cover helper |
+| `npm run fetch:game-covers` | Find covers for games on the shelf that need one |
 | `npm audit` | Check installed dependencies for known vulnerabilities |
 
 `build:fresh` refreshes **Discogs**, not every integration or cache.
@@ -207,9 +206,7 @@ RA_USERNAME=
 RA_WEB_API_KEY=
 RA_CITY_FOLK_GAME_ID=
 
-GAMES_CSV_URL=
-PHYSICAL_GAMES_CSV_URL=
-THEGAMESDB_API_KEY=
+STEAMGRIDDB_API_KEY=
 
 POKEMON_CAPTURES_CSV_URL=
 POKEMON_HUNTS_CSV_URL=
@@ -221,15 +218,11 @@ POKEMON_COLLECTION_CSV_URL=
 
 This is a reference list, not a promise that every loader needs every value. Check the relevant loader when configuring an integration.
 
-Playnite defaults to `content/_data/playnite-library.json`; `PLAYNITE_LIBRARY_PATH` can point to another export.
-
 Production credentials and settings are supplied through GitHub Actions secrets and variables. `CLOUDFLARE_API_TOKEN` is a deployment secret, not a requirement for viewing the site locally. Local `.env` values are not automatically available to GitHub Actions.
 
 ## 🧊 caching and updates
 
 Caches and local exports help with rate limits, slow responses, and services having a bad day. They don't make every integration fully offline.
-
-The ignore rules exclude most of `.cache/` while allowing `.cache/thegamesdb/`. The deployment workflow sets `THEGAMESDB_OFFLINE=1`.
 
 When updating dependencies, keep `package.json` and `package-lock.json` together. Check `npm audit`, run a build, and preview the affected pages before publishing. Helper scripts may need their own checks even when the normal build passes.
 

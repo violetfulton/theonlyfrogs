@@ -1,0 +1,17 @@
+{# the pop-up case shared by the CD and DVD shelves: set caseTitle, caseShape (square/tall) and caseLink first #}
+<dialog class="bx case {{ caseShape }}" data-shelf-dialog aria-labelledby="case-title">
+  <h2 class="hd">{{ caseTitle }} <button type="button" data-shelf-close aria-label="Put it back">✕</button></h2>
+  <div class="in stars">
+    <div class="case-art"><span class="disc" aria-hidden="true"></span><img src="data:," alt="" data-case="image"></div>
+    <div>
+      <h3 id="case-title" data-case="title"></h3>
+      <p data-case="sub"></p>
+      <p class="lit" data-case="rating"></p>
+      <table class="about-table" data-case="facts"></table>
+      {% if caseLink %}<p data-case="text"></p>
+      <p><a data-case="link" href="#" target="_blank" rel="noopener noreferrer">{{ caseLink }} ↗</a></p>{% endif %}
+      <p><button type="button" class="btn" data-shelf-step="-1">◀◀ back</button> <button type="button" class="btn" data-shelf-step="1">next ▶▶</button></p>
+    </div>
+  </div>
+</dialog>
+<script src="/assets/js/shelf.js" defer></script>

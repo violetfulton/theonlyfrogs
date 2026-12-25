@@ -17,6 +17,10 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
+  "vars": {
+    // the "Froggy's Game Shelf" Google Sheet, which fills /games/
+    "GAMES_SHEET": "1P_g9QR98TphBc9SsUPaXsRStkve8mMPKW7WIS5j7fIc"
+  },
   "d1_databases": [
     // database_id gets filled in when the database is made on Cloudflare
     { "binding": "DB", "database_name": "theonlyfrogs-guestbook", "database_id": "e4448736-c5a8-4f47-8c2d-0feeae0adfd6", "migrations_dir": "migrations" }

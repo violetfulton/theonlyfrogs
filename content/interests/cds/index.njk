@@ -20,7 +20,7 @@ permalink: /cds/
         <select id="shelf-sort" data-shelf-sort>
           <option value="shelf">shelf order</option>
           <option value="added">newest to my shelf</option>
-          <option value="artist">artist, A to Z</option>
+          <option value="sub">artist, A to Z</option>
           <option value="title">album, A to Z</option>
           <option value="new">release year, newest</option>
           <option value="old">release year, oldest</option>
@@ -30,7 +30,8 @@ permalink: /cds/
     <p role="status" data-shelf-count></p>
     <ul class="shelf square" data-shelf-items>
       {% for cd in releases %}
-      <li data-title="{{ cd.title }}" data-artist="{{ cd.artist }}" data-year="{{ cd.year }}" data-added="{{ cd.added }}" data-added-label="{{ cd.addedLabel }}" data-genre="{{ cd.genres }}" data-label="{{ cd.label }}" data-rating="{{ cd.userRating }}">
+      {% set facts = [["Released", cd.year], ["Genre", cd.genres], ["Label", cd.label], ["On my shelf", ("since " + cd.addedLabel) if cd.addedLabel else ""]] %}
+      <li data-title="{{ cd.title }}" data-sub="{{ cd.artist }}" data-find="{{ cd.genres }} {{ cd.year }}" data-year="{{ cd.year }}" data-added="{{ cd.added }}" data-rating="{{ cd.userRating }}" data-facts="{{ facts | dump }}">
         <button type="button" data-shelf-open>
           <img src="{{ cd.image }}" alt="" loading="lazy" width="150" height="150">
           <b>{{ cd.title }}</b>
@@ -42,17 +43,5 @@ permalink: /cds/
   </div>
 </section>
 
-<dialog class="bx case" data-shelf-dialog aria-labelledby="case-title">
-  <h2 class="hd">♫ CD Player <button type="button" data-shelf-close aria-label="Put it back">✕</button></h2>
-  <div class="in stars">
-    <div class="case-art"><span class="disc" aria-hidden="true"></span><img src="data:," alt="" data-case="image"></div>
-    <div>
-      <h3 id="case-title" data-case="title"></h3>
-      <p data-case="artist"></p>
-      <p class="lit" data-case="rating"></p>
-      <table class="about-table" data-case="facts"></table>
-      <p><button type="button" class="btn" data-shelf-step="-1">◀◀ back</button> <button type="button" class="btn" data-shelf-step="1">next ▶▶</button></p>
-    </div>
-  </div>
-</dialog>
-<script src="/assets/js/shelf.js" defer></script>
+{% set caseTitle = "♫ CD Player" %}{% set caseShape = "square" %}
+{% include "partials/shelfCase.njk" %}

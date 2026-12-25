@@ -1,14 +1,10 @@
 // content/_scripts/fetchGameCovers.mjs
-// Fetches missing portrait cover artwork from SteamGridDB and saves it locally.
-//
-// Sources:
-//   Playnite export = tracked/library games
-//   Physical sheet   = optional physical-only games
+// Finds covers on SteamGridDB for games on the shelf that don't have one yet.
+// The games come from the "Froggy's Game Shelf" Google Sheet.
 //
 // Run:
 //   npm run fetch:game-covers
-//
-// Force replacement of already-cached covers:
+// Swap the covers already saved for new ones:
 //   npm run fetch:game-covers -- --refresh
 
 import fs from "node:fs";
@@ -18,10 +14,7 @@ import { parse } from "csv-parse/sync";
 
 dotenv.config();
 
-const PLAYNITE_LIBRARY_PATH = path.resolve(
-  process.env.PLAYNITE_LIBRARY_PATH || "./content/_data/playnite-library.json"
-);
-const PHYSICAL_GAMES_CSV_URL = process.env.PHYSICAL_GAMES_CSV_URL || "";
+const SHEET = fs.readFileSync("./wrangler.jsonc", "utf8").match(/"GAMES_SHEET": "([^"]+)"/)[1];
 const STEAMGRIDDB_API_KEY = process.env.STEAMGRIDDB_API_KEY;
 
 const API_BASE = "https://www.steamgriddb.com/api/v2";
@@ -57,28 +50,6 @@ function normaliseTitle(value) {
     .trim();
 }
 
-function normalisePlatform(name) {
-  const raw = text(name).toLowerCase();
-  const aliases = new Map([
-    ["pc (windows)", "Windows PC"],
-    ["sony playstation 5", "PlayStation 5"],
-    ["sony playstation 4", "PlayStation 4"],
-    ["sony playstation 3", "PlayStation 3"],
-    ["sony playstation vita", "PlayStation Vita"],
-    ["nintendo switch", "Nintendo Switch"],
-    ["nintendo switch 2", "Nintendo Switch 2"],
-    ["nintendo 3ds", "Nintendo 3DS"],
-    ["nintendo ds", "Nintendo DS"],
-    ["nintendo gamecube", "Nintendo GameCube"],
-    ["game boy", "Game Boy"],
-    ["game boy advance", "Game Boy Advance"],
-    ["wii", "Wii"],
-    ["wii u", "Wii U"],
-  ]);
-
-  return aliases.get(raw) || text(name) || "Unknown";
-}
-
 function identityKey(title, platform) {
   return `${kebab(platform)}--${kebab(title)}`;
 }
@@ -108,7 +79,7 @@ function writeManifest(manifest) {
   manifest._meta = {
     source: "SteamGridDB",
     generatedAt: new Date().toISOString(),
-    note: "Generated from Playnite + physical collection by npm run fetch:game-covers.",
+    note: "Made by npm run fetch:game-covers.",
   };
 
   fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
@@ -151,33 +122,12 @@ async function apiGet(endpoint, params = {}) {
   return json?.data ?? [];
 }
 
-async function gameFromSteamAppId(appId) {
-  if (!appId) return null;
-
-  try {
-    const result = await apiGet(`/games/steam/${encodeURIComponent(appId)}`);
-    if (Array.isArray(result)) return result[0] || null;
-    return result?.id ? result : null;
-  } catch {
-    return null;
-  }
-}
-
 async function searchGame(title) {
   const results = await apiGet(`/search/autocomplete/${encodeURIComponent(title)}`);
   if (!Array.isArray(results) || !results.length) return null;
 
   const wanted = normaliseTitle(title);
   return results.find((game) => normaliseTitle(game?.name) === wanted) ?? null;
-}
-
-async function resolveSgdbGame(game) {
-  if (game.steamAppId) {
-    const steamMatch = await gameFromSteamAppId(game.steamAppId);
-    if (steamMatch?.id) return steamMatch;
-  }
-
-  return searchGame(game.title);
 }
 
 async function getPortraitGrids(gameId) {
@@ -245,82 +195,16 @@ function removeOldCover(entry) {
   if (fs.existsSync(diskPath)) fs.unlinkSync(diskPath);
 }
 
-function addGame(games, game) {
-  if (!game.title || !game.platform) return;
-  const key = identityKey(game.title, game.platform);
-
-  if (!games.has(key)) {
-    games.set(key, { ...game, key });
-    return;
-  }
-
-  const existing = games.get(key);
-  if (!existing.steamAppId && game.steamAppId) {
-    existing.steamAppId = game.steamAppId;
-  }
-  if (!existing.coverOverride && game.coverOverride) {
-    existing.coverOverride = game.coverOverride;
-  }
-}
-
-function loadPlayniteGames(games) {
-  if (!fs.existsSync(PLAYNITE_LIBRARY_PATH)) {
-    throw new Error(`Missing Playnite export: ${PLAYNITE_LIBRARY_PATH}`);
-  }
-
-  const raw = JSON.parse(fs.readFileSync(PLAYNITE_LIBRARY_PATH, "utf8"));
-  const rows = Array.isArray(raw?.games) ? raw.games : [];
-
-  for (const row of rows) {
-    if (row.hidden || !text(row.name)) continue;
-
-    const platforms = Array.isArray(row.platforms) && row.platforms.length
-      ? row.platforms
-      : ["Unknown"];
-
-    for (const platform of platforms) {
-      addGame(games, {
-        title: text(row.name),
-        platform: normalisePlatform(platform),
-        steamAppId: Number(row.steamAppId) || null,
-        coverOverride: "",
-        source: "playnite",
-      });
-    }
-  }
-}
-
-async function loadPhysicalGames(games) {
-  if (!PHYSICAL_GAMES_CSV_URL) return;
-
-  const response = await fetch(PHYSICAL_GAMES_CSV_URL);
-  if (!response.ok) {
-    throw new Error(
-      `Could not fetch physical games sheet: ${response.status} ${response.statusText}`
-    );
-  }
-
-  const rows = parse(await response.text(), {
-    columns: true,
-    skip_empty_lines: true,
-    bom: true,
-    relax_column_count: true,
-    trim: true,
-  });
-
-  for (const row of rows) {
+async function loadShelf() {
+  const response = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=Shelf&headers=1`);
+  if (!response.ok) throw new Error(`Could not read the game sheet: ${response.status}`);
+  const games = new Map();
+  for (const row of parse(await response.text(), { columns: true, skip_empty_lines: true, relax_column_count: true, trim: true })) {
     const title = text(row.Title);
-    const platform = normalisePlatform(row.Platform);
-    if (!title || !text(row.Platform)) continue;
-
-    addGame(games, {
-      title,
-      platform,
-      steamAppId: null,
-      coverOverride: text(row.CoverOverride),
-      source: "physical",
-    });
+    const platform = text(row.Console) || "Other";
+    if (title) games.set(identityKey(title, platform), { title, platform, key: identityKey(title, platform) });
   }
+  return games;
 }
 
 async function main() {
@@ -330,13 +214,8 @@ async function main() {
     );
   }
 
-  console.log("🎮 Reading Playnite library...");
-
-  const games = new Map();
-  loadPlayniteGames(games);
-  await loadPhysicalGames(games);
-
-  console.log(`🎮 Found ${games.size} platform-specific game entries.`);
+  const games = await loadShelf();
+  console.log(`🎮 Found ${games.size} games on the shelf.`);
 
   const manifest = readManifest();
   let fetched = 0;
@@ -345,12 +224,6 @@ async function main() {
   let failed = 0;
 
   for (const game of games.values()) {
-    if (game.coverOverride) {
-      console.log(`↪ ${game.title} (${game.platform}) — CoverOverride set`);
-      skipped++;
-      continue;
-    }
-
     const existing = manifest[game.key];
     const existingDiskFile = existing?.image?.startsWith(`${PUBLIC_COVER_DIR}/`)
       ? path.join(COVER_DIR, existing.image.slice(`${PUBLIC_COVER_DIR}/`.length))
@@ -368,7 +241,7 @@ async function main() {
     }
 
     try {
-      const sgdbGame = await resolveSgdbGame(game);
+      const sgdbGame = await searchGame(game.title);
 
       if (!sgdbGame?.id) {
         console.warn(
@@ -388,14 +261,12 @@ async function main() {
       }
 
       if (REFRESH && existing) removeOldCover(existing);
-
-      const downloaded = await downloadCover(grid.url, game.key);
+      const downloaded = await downloadCover(grid.thumb || grid.url, game.key);
       manifest[game.key] = {
         title: game.title,
         platform: game.platform,
         steamGridDbId: Number(sgdbGame.id),
         steamGridDbName: sgdbGame.name || game.title,
-        steamAppId: game.steamAppId || null,
         gridId: grid.id ?? null,
         width: grid.width ?? null,
         height: grid.height ?? null,
@@ -416,7 +287,7 @@ async function main() {
 
   console.log("");
   console.log(
-    `✅ Covers complete: ${fetched} fetched, ${skipped} cached/overridden, ` +
+    `✅ Covers complete: ${fetched} fetched, ${skipped} already saved, ` +
     `${unresolved} unresolved, ${failed} failed.`
   );
 }

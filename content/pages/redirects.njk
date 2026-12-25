@@ -2,6 +2,8 @@
 permalink: /_redirects
 eleventyExcludeFromCollections: true
 ---
-{% for m in ffxivMoved %}{{ m.from }} {{ m.to }} 301
+{% for shelf in ["nintendoswitch", "nintendoswitch2", "playstation3", "playstation4", "playstation5", "playstationvita", "windowspc", "unknown"] %}/games/{{ shelf }}/ /games/ 301
+/games/{{ shelf }} /games/ 301
+{% endfor %}{% for m in ffxivMoved %}{{ m.from }} {{ m.to }} 301
 {{ m.from | replace(r/\/$/, "") }} {{ m.to }} 301
 {% endfor %}

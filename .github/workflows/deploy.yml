@@ -74,11 +74,6 @@ jobs:
           # TMDb
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
 
-          # Games
-          GAMES_CSV_URL: ${{ vars.GAMES_CSV_URL }}
-          THEGAMESDB_API_KEY: ${{ secrets.THEGAMESDB_API_KEY }}
-          THEGAMESDB_OFFLINE: "1"
-
           # Pokémon
           POKEMON_CAPTURES_CSV_URL: ${{ vars.POKEMON_CAPTURES_CSV_URL }}
           POKEMON_HUNTS_CSV_URL: ${{ vars.POKEMON_HUNTS_CSV_URL }}

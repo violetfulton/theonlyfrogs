@@ -8,7 +8,7 @@ if (!SIMKL_CLIENT_ID) throw new Error("Missing SIMKL_CLIENT_ID");
 if (!SIMKL_ACCESS_TOKEN) throw new Error("Missing SIMKL_ACCESS_TOKEN");
 
 function poster(p) {
-  if (!p) return "/assets/imgs/frog-dvd-placeholder.png";
+  if (!p) return "/assets/imgs/pond/welcome-frog.gif";
   return `https://wsrv.nl/?url=https://simkl.in/posters/${p}_ca.webp`;
 }
 

@@ -11,7 +11,7 @@ if (!SIMKL_ACCESS_TOKEN) throw new Error("Missing SIMKL_ACCESS_TOKEN");
 if (!TMDB_KEY) throw new Error("Missing TMDB_API_KEY");
 
 function poster(p) {
-  if (!p) return "/assets/imgs/frog-dvd-placeholder.png";
+  if (!p) return "/assets/imgs/pond/welcome-frog.gif";
   return `https://wsrv.nl/?url=https://simkl.in/posters/${p}_ca.webp`;
 }
 

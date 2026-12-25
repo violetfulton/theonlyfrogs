@@ -1,104 +1,59 @@
 ---
+layout: layouts/pondBase.njk
 title: "Physical Media Shelf"
-layout: layouts/frogCollectionBase.njk
-customcss: "/assets/css/dvds.css"
 permalink: /dvds/
 ---
-
-<section class="dvd-page">
-  <header class="dvd-hero">
-    <div class="dvd-hero__eyebrow">VIOLET'S VIDEO SHELF</div>
-    <div class="dvd-hero__body">
-      <div>
-        <h1>Physical Media Shelf</h1>
-        <p>A shelf of the films, box sets and seasons I actually own.</p>
-      </div>
-      <div class="dvd-hero__ticket" aria-hidden="true">
-        <span>PLAY</span>
-        <strong>▶</strong>
-      </div>
-    </div>
-  </header>
-
-  <section class="dvd-stats" aria-label="Collection totals">
-    <div class="dvd-stat">
-      <span>On the shelf</span>
-      <strong>{{ simklOwned.total }}</strong>
-    </div>
-    <div class="dvd-stat">
-      <span>Movies</span>
-      <strong>{{ simklOwned.movieCount }}</strong>
-    </div>
-    <div class="dvd-stat">
-      <span>TV / box sets</span>
-      <strong>{{ simklOwned.showCount }}</strong>
-    </div>
-  </section>
-
-  <section class="dvd-toolbar" aria-label="Collection controls">
-    <div class="filter-controls" role="group" aria-label="Filter collection">
-      <button class="filter-btn active" type="button" data-filter="all">All</button>
-      <button class="filter-btn" type="button" data-filter="movie">Movies</button>
-      <button class="filter-btn" type="button" data-filter="tv">TV</button>
-    </div>
-
-    <label class="dvd-search">
-      <span class="sr-only">Search physical collection</span>
-      <input id="dvd-search" type="search" placeholder="search the shelf…" autocomplete="off">
-    </label>
-
-    <p id="dvd-visible-count" class="dvd-visible-count" aria-live="polite"></p>
-  </section>
-
-  {% set combined = [] %}
-  {% for m in simklOwned.movies %}
-    {% set combined = combined.concat([m]) %}
-  {% endfor %}
-  {% for s in simklOwned.shows %}
-    {% set combined = combined.concat([s]) %}
-  {% endfor %}
-
-  <div class="movie-grid" id="dvd-grid">
-    {% for item in combined %}
-      {% set img = item.poster | default('/assets/imgs/frog-dvd-placeholder.png') %}
-      <button
-        type="button"
-        class="movie-card"
-        data-title="{{ item.title | escape }}"
-        data-year="{{ item.year or '' }}"
-        data-img="{{ img | escape }}"
-        data-overview="{{ item.overview | default('') | escape }}"
-        data-my-rating="{{ item.my_rating | default('0') }}"
-        data-media-type="{{ item.media_type | escape }}"
-        data-url="{{ item.url | default('') | escape }}"
-        data-seasons="{{ item.seasons_owned | default('') | escape }}"
-        aria-label="Open details for {{ item.title | escape }}">
-
-        <span class="movie-card__art">
-          <img src="{{ img }}" alt="{{ item.title }}" loading="lazy"
-               onerror="this.src='/assets/imgs/frog-dvd-placeholder.png'">
-
-          {% if item.media_type == 'tv' and item.seasons_owned %}
-            <span class="owned-season-badge">{{ item.seasons_owned }}</span>
-          {% endif %}
-
-          <span class="movie-card__play" aria-hidden="true">▶</span>
-        </span>
-
-        <span class="movie-card__meta">
-          <span class="movie-card__title">{{ item.title }}</span>
-          {% if item.year %}<span class="movie-card__year">{{ item.year }}</span>{% endif %}
-        </span>
-      </button>
-    {% endfor %}
+<section class="bx">
+  <h1 class="hd">Froggy's Video Shelf</h1>
+  <div class="in stars center">
+    <p><img src="/assets/imgs/graphics/tv_by_subtlymeloncholy_on_tumblr.gif" alt="" class="px" width="200" height="120"></p>
+    <p>A shelf of the films, box sets and seasons I actually own.</p>
+    <p><b class="lit">{{ simklOwned.movieCount }}</b> movies + <b class="lit">{{ simklOwned.showCount }}</b> TV box sets. click one to see the back of the box!</p>
   </div>
-
-  <footer class="dvd-footer-note">
-    <span>♡ shelf data kept with my Simkl collection notes</span>
-    <a href="/interests/now/#watching">movie night →</a>
-  </footer>
 </section>
 
-{% include "partials/dvdModal.njk" %}
-<script src="/assets/js/dvdModal.js" defer></script>
+<section class="bx gr" data-shelf>
+  <h2 class="hd">Flick through the shelf</h2>
+  <div class="in">
+    <form class="shelf-tools three" role="search">
+      <div><label for="shelf-find">Find something</label><input id="shelf-find" type="search" placeholder="search the shelf…" autocomplete="off" data-shelf-find></div>
+      <div><label for="shelf-kind">Show</label>
+        <select id="shelf-kind" data-shelf-filter="kind">
+          <option value="">everything</option>
+          <option value="movie">movies</option>
+          <option value="tv">TV</option>
+        </select>
+      </div>
+      <div><label for="shelf-sort">Sort by</label>
+        <select id="shelf-sort" data-shelf-sort>
+          <option value="title">A to Z</option>
+          <option value="rating">my rating</option>
+          <option value="new">year, newest</option>
+          <option value="old">year, oldest</option>
+        </select>
+      </div>
+    </form>
+    <p role="status" data-shelf-count></p>
+    {% if simklOwned.total %}
+    <ul class="shelf tall" data-shelf-items>
+      {% for item in simklOwned.movies.concat(simklOwned.shows) | sort(false, false, "title") %}
+      {% set facts = [["Type", "TV" if item.media_type == "tv" else "Movie"], ["I own", item.seasons_owned]] %}
+      <li data-title="{{ item.title }}" data-sub="{{ item.year }}" data-year="{{ item.year }}" data-kind="{{ item.media_type }}" data-rating="{{ item.my_rating }}" data-facts="{{ facts | dump }}" data-text="{{ item.overview }}" data-link="{{ item.url }}">
+        <button type="button" data-shelf-open>
+          <img src="{{ item.poster }}" alt="" loading="lazy" width="150" height="225">
+          <b>{{ item.title }}</b>
+          <span>{{ item.year }}{% if item.seasons_owned %}{% if item.year %}, {% endif %}{{ item.seasons_owned }}{% endif %}</span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<ul data-shelf-items></ul><p>the shelf fell over! it'll be back after the next update.</p>{% endif %}
+  </div>
+</section>
 
+<section class="bx in center">
+  <p>What I've been watching lately is over on <a href="/interests/now/#watching">currently</a>.</p>
+</section>
+
+{% set caseTitle = "▶ Now showing" %}{% set caseShape = "tall" %}{% set caseLink = "View on Simkl" %}
+{% include "partials/shelfCase.njk" %}
