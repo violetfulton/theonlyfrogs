@@ -1,47 +1,58 @@
 ---
-layout: cdsBase.njk
+layout: layouts/pondBase.njk
 title: "CD Collection"
 permalink: /cds/
 ---
+<section class="bx">
+  <h1 class="hd">Froggy's CD Shelf</h1>
+  <div class="in stars center">
+    <img src="/assets/imgs/graphics/cdtitle.gif" alt="CD Collection" style="width: 600px; height: auto">
+    <p><b class="lit">{{ releases.length }}</b> CDs on the shelf and counting. click one to take it out of its case!</p>
+  </div>
+</section>
 
-<div class="cd-page-container">
-  <section class="cd-grid-container">
-    <div class="cd-grid">
+<section class="bx gr" data-shelf>
+  <h2 class="hd">Flick through the shelf</h2>
+  <div class="in">
+    <form class="shelf-tools" role="search">
+      <div><label for="shelf-find">Find a CD</label><input id="shelf-find" type="search" placeholder="artist, album or genre" autocomplete="off" data-shelf-find></div>
+      <div><label for="shelf-sort">Sort by</label>
+        <select id="shelf-sort" data-shelf-sort>
+          <option value="shelf">shelf order</option>
+          <option value="added">newest to my shelf</option>
+          <option value="artist">artist, A to Z</option>
+          <option value="title">album, A to Z</option>
+          <option value="new">release year, newest</option>
+          <option value="old">release year, oldest</option>
+        </select>
+      </div>
+    </form>
+    <p role="status" data-shelf-count></p>
+    <ul class="shelf square" data-shelf-items>
       {% for cd in releases %}
-        <div class="cd-card">
-          <a href="#cd-{{ loop.index0 }}">
-            <img src="{{ cd.image }}" alt="{{ cd.title }}" class="cd">
-          </a>
-        </div>
+      <li data-title="{{ cd.title }}" data-artist="{{ cd.artist }}" data-year="{{ cd.year }}" data-added="{{ cd.added }}" data-added-label="{{ cd.addedLabel }}" data-genre="{{ cd.genres }}" data-label="{{ cd.label }}" data-rating="{{ cd.userRating }}">
+        <button type="button" data-shelf-open>
+          <img src="{{ cd.image }}" alt="" loading="lazy" width="150" height="150">
+          <b>{{ cd.title }}</b>
+          <span>{{ cd.artist }}</span>
+        </button>
+      </li>
       {% endfor %}
-    </div>
-  </section>
-</div>
+    </ul>
+  </div>
+</section>
 
-<!-- Detailed view for each CD -->
-{% for cd in releases %}
-<div id="cd-{{ loop.index0 }}" class="cd-details">
-  <div class="cddescs">
-    <img src="{{ cd.image }}" alt="{{ cd.title }}" class="cd">
-    <div class="cd-text">
-      <h2>{{ cd.title }}</h2>
-      <p><strong>Artist:</strong> {{ cd.artist }}</p>
-      <p><strong>Released:</strong> {{ cd.year }}</p>
-
-      {% if cd.userRating %}
-        <p><strong>My Rating:</strong>
-          <span class="stars">
-            {% for i in [1, 2, 3, 4, 5] %}
-              {% if i <= cd.userRating %}
-                <span class="star filled">★</span>
-              {% else %}
-                <span class="star">☆</span>
-              {% endif %}
-            {% endfor %}
-          </span>
-        </p>
-      {% endif %}
+<dialog class="bx case" data-shelf-dialog aria-labelledby="case-title">
+  <h2 class="hd">♫ CD Player <button type="button" data-shelf-close aria-label="Put it back">✕</button></h2>
+  <div class="in stars">
+    <div class="case-art"><span class="disc" aria-hidden="true"></span><img src="data:," alt="" data-case="image"></div>
+    <div>
+      <h3 id="case-title" data-case="title"></h3>
+      <p data-case="artist"></p>
+      <p class="lit" data-case="rating"></p>
+      <table class="about-table" data-case="facts"></table>
+      <p><button type="button" class="btn" data-shelf-step="-1">◀◀ back</button> <button type="button" class="btn" data-shelf-step="1">next ▶▶</button></p>
     </div>
   </div>
-</div>
-{% endfor %}
+</dialog>
+<script src="/assets/js/shelf.js" defer></script>
