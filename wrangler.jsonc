@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "theonlyfrogs",
+  "account_id": "3dc54f969424889dbe8266681730650b", // Violet's account
   "main": "worker/index.js",
   "compatibility_date": "2026-09-01",
   "assets": {
