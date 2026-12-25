@@ -1,69 +1,17 @@
 ---
-layout: base.njk
-title: "Statuses"
+title: Statuses
+layout: layouts/pondBase.njk
 permalink: /statuses/
-customcss: '/assets/css/statuses.css'
+statusFeed: true
 ---
-
-<main class="statuses-pond">
-
-  <header class="statuses-hero">
-    <div class="statuses-title-row">
-      <img src="/assets/imgs/home/frog-mascot.png" alt="" class="statuses-frog">
-      <div>
-        <h1>Status Feed</h1>
-        <p>little pond thoughts from StatusCafe</p>
-      </div>
-      <img src="/assets/imgs/home/frog-mascot.png" alt="" class="statuses-frog">
-    </div>
-
-    <div class="statuses-marquee">
-      <marquee behavior="scroll" direction="left" scrollamount="3">
-        recent moods ✦ tiny updates ✦ sleepy croaks ✦ little thoughts ✦ pond diary ✦ ribbit ribbit
-      </marquee>
-    </div>
-  </header>
-
-  <section class="statuses-card intro-card">
-    <div class="statuses-card-title">
-      <h2>pond noticeboard</h2>
-    </div>
-
-    <div class="statuses-card-inner">
-      <p>
-        All my recent moods and tiny thoughts, directly from
-        <a href="https://status.cafe/users/frogs" target="_blank" rel="noopener">StatusCafe</a>.
-      </p>
-
-      <p class="statuses-note">
-        Think of this as my little frog bulletin board.
-      </p>
-    </div>
-  </section>
-
-  <img src="/assets/imgs/home/lily-divider.png" class="statuses-divider" alt="">
-
-  <section class="statuses-card feed-card">
-    <div class="statuses-card-title">
-      <h2>latest croaks</h2>
-    </div>
-
-    <div class="statuses-card-inner">
-      <div id="feed-reader-all" class="status-list statuses-feed" data-status-feed="all">
-        <p class="loading-status">Loading all moods...</p>
-      </div>
-    </div>
-  </section>
-
-  <nav class="statuses-nav" aria-label="Status page navigation">
-    <a href="/">← return home</a>
-    <a href="/aboutme/">about me</a>
-    <a href="/interests/now/">currently</a>
-  </nav>
-
-  <footer class="statuses-footer">
-    <img src="/assets/imgs/home/footer-frogs.png" alt="" class="statuses-footer-frogs">
-    <p>thanks for reading my tiny pond updates ♡</p>
-  </footer>
-
-</main>
+<section class="bx gr">
+  <h1 class="hd">Froggy's Croaks</h1>
+  <div class="in">
+    <p>All my recent moods and tiny thoughts, directly from <a href="https://status.cafe/users/frogs" target="_blank" rel="noopener">StatusCafe</a>.</p>
+    <p>Think of this as my little frog bulletin board.</p>
+  </div>
+</section>
+<section class="bx">
+  <h2 class="hd">Latest croaks</h2>
+  <div class="in"><div data-status-feed="all"><p>Loading all moods...</p></div></div>
+</section>

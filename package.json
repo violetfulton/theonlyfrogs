@@ -7,6 +7,7 @@
     "dev": "eleventy --serve",
     "start": "eleventy --serve",
     "build": "eleventy",
+    "preview": "eleventy && npx wrangler@4 d1 migrations apply DB --local && npx wrangler@4 dev",
     "build:fresh": "npm run fetch:discogs && npm run build",
     "fetch:discogs": "node content/_scripts/fetchDiscogsCache.js",
     "fetch:accf-ra": "node content/_scripts/fetchAccfRetroAchievements.mjs",

@@ -1,0 +1,2 @@
+# the password for /guestbook/admin/ when testing on your own computer
+GUESTBOOK_KEY=ribbit

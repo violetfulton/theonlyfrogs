@@ -6,6 +6,9 @@ const updateInterval = 45000; // refresh every 45s
 // Last.fm Now Playing Widget
 let lastTrackName = null;
 
+// song titles can hold & < > and quotes, so make them safe to put in the page
+const safe = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 async function fetchNowPlaying() {
   const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${username}&api_key=${apiKey}&format=json&limit=3`;
 
@@ -23,10 +26,10 @@ async function fetchNowPlaying() {
     const current = tracks[0];
     const isNowPlaying = current["@attr"] && current["@attr"].nowplaying === "true";
 
-    const trackName = current.name;
-    const artist = current.artist["#text"];
-    const album = current.album["#text"];
-    const image = current.image.pop()["#text"] || "/assets/imgs/no-cover.png";
+    const trackName = safe(current.name);
+    const artist = safe(current.artist["#text"]);
+    const album = safe(current.album["#text"]);
+    const image = current.image.pop()["#text"] || "/assets/imgs/graphics/cd 12.gif";
 
     // Detect track change for fade animation
     if (trackName !== lastTrackName) {
@@ -46,9 +49,9 @@ if (recentTracks.length) {
       <ul>
         ${recentTracks
           .map((t) => {
-            const img = (t.image?.[t.image.length - 1]?.["#text"]) || "/assets/imgs/no-cover.png";
-            const name = t.name || "";
-            const art = t.artist?.["#text"] || "";
+            const img = (t.image?.[t.image.length - 1]?.["#text"]) || "/assets/imgs/graphics/cd 12.gif";
+            const name = safe(t.name);
+            const art = safe(t.artist?.["#text"]);
             return `
               <li>
                 <img src="${img}" alt="">

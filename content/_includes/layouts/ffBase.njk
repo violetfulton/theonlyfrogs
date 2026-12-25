@@ -41,15 +41,8 @@
 
   {% set currentUrl = page.url or "/" %}
   {% set navItems = [
-    { label: "Home", icon: "✦", href: "/shrines/finalfantasyxiv/", match: "exact" },
     { label: "Achievements", icon: "★", href: "/shrines/finalfantasyxiv/achievements/", match: "prefix" },
-    { label: "Collection", icon: "♢", href: "/shrines/finalfantasyxiv/collections/", match: "prefix" },
-    { label: "Checklist", icon: "✓", href: "/shrines/finalfantasyxiv/checklist/", match: "prefix" },
-    { label: "Trophy House", icon: "⌂", href: "/shrines/finalfantasyxiv/housing/", match: "prefix" },
-    { label: "Wardrobe", icon: "✧", href: "/shrines/finalfantasyxiv/glams/", match: "prefix" },
-    { label: "FroggyFish", icon: "🐸", href: "/shrines/finalfantasyxiv/fishing/", match: "prefix" },
-    { label: "Long Haul", icon: "∞", href: "/shrines/finalfantasyxiv/long-haul/", match: "prefix" },
-    { label: "Gil", icon: "◇", href: "/shrines/finalfantasyxiv/gil/", match: "prefix" }
+    { label: "Everything else is on lalafell.co.uk", icon: "✦", href: "https://lalafell.co.uk", match: "exact" }
   ] %}
 
   <div class="ff-shell">
@@ -62,7 +55,7 @@
     </div>
 
     <header class="ff-header">
-      <a href="/shrines/finalfantasyxiv/" class="ff-brand" aria-label="Final Fantasy XIV shrine home">
+      <a href="https://lalafell.co.uk" class="ff-brand" aria-label="Final Fantasy XIV on lalafell.co.uk">
         <span class="ff-brand__kicker">✦ the crystal archives ✦</span>
         <span class="ff-brand__title">{{ shrineTitle or "Final Fantasy XIV" }}</span>
         <span class="ff-brand__subtitle">

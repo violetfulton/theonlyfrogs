@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != "/" %}{{ title }} ~ {% endif %}TheOnlyFrogs</title>
+  <link rel="stylesheet" href="/assets/css/pond2006.css">
+  {% if customcss %}<link rel="stylesheet" href="{{ customcss }}">{% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">skip to the good bit</a>
+  <div class="page">
+    {% include "partials/pondHeader.njk" %}
+    <main id="main">
+{{ content | safe }}
+    </main>
+    {% include "partials/pondFooter.njk" %}
+  </div>
+  <script src="/assets/js/pond.js" defer></script>
+  {% if statusFeed %}<script src="/assets/js/status.js" defer></script>{% endif %}
+  {% if lastfm %}<script src="/assets/js/lastfm-nowplaying.js" defer></script>{% endif %}
+</body>
+</html>

@@ -1,0 +1,19 @@
+---
+title: Guestbook moderation
+layout: layouts/pondBase.njk
+permalink: /guestbook/admin/
+eleventyExcludeFromCollections: true
+---
+<meta name="robots" content="noindex">
+<section class="bx gr">
+  <h1 class="hd">Guestbook moderation</h1>
+  <div class="in">
+    <form class="form" data-admin-form>
+      <div><label for="key">Your guestbook key</label><input id="key" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Show waiting messages</button>
+      <p role="status" data-admin-note></p>
+    </form>
+    <div data-admin-list></div>
+  </div>
+</section>
+<script src="/assets/js/guestbook-admin.js" defer></script>

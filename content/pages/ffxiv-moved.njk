@@ -1,0 +1,20 @@
+---
+pagination:
+  data: ffxivMoved
+  size: 1
+  alias: moved
+permalink: "{{ moved.from }}"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moved to lalafell.co.uk</title>
+  <meta http-equiv="refresh" content="0; url={{ moved.to }}">
+  <link rel="canonical" href="{{ moved.to }}">
+</head>
+<body>
+  <p>My FFXIV pages hopped over to <a href="{{ moved.to }}">lalafell.co.uk</a>.</p>
+</body>
+</html>

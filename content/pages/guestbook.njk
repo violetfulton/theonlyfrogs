@@ -1,0 +1,25 @@
+---
+title: Guestbook
+layout: layouts/pondBase.njk
+permalink: /guestbook/
+---
+<section class="bx gr">
+  <h1 class="hd">Sign Froggy's Guestbook</h1>
+  <div class="in">
+    <p>leave a croak! I read every message before it shows up here, so give it a little while.</p>
+    <form class="form" data-guestbook-form>
+      <div><label for="gb-name">Name</label><input id="gb-name" name="name" maxlength="40" required autocomplete="nickname"></div>
+      <div><label for="gb-site">Your website (optional)</label><input id="gb-site" name="site" type="url" maxlength="200" placeholder="https://"></div>
+      <div><label for="gb-message">Message</label><textarea id="gb-message" name="message" rows="4" maxlength="1000" required></textarea></div>
+      <div class="trap" aria-hidden="true"><label for="gb-email">Leave this empty</label><input id="gb-email" name="email" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Post comment</button>
+      <p role="status" data-guestbook-note></p>
+    </form>
+  </div>
+</section>
+<section class="bx">
+  <h2 class="hd">Croaks from visitors</h2>
+  <div class="in">
+    <div data-guestbook="20" data-more><p>Loading guestbook...</p></div>
+  </div>
+</section>

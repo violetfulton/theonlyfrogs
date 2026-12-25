@@ -1,0 +1,7 @@
+---
+permalink: /_redirects
+eleventyExcludeFromCollections: true
+---
+{% for m in ffxivMoved %}{{ m.from }} {{ m.to }} 301
+{{ m.from | replace(r/\/$/, "") }} {{ m.to }} 301
+{% endfor %}

@@ -1,0 +1,28 @@
+{% set pondNav = [
+  { label: "home", href: "/" },
+  { label: "about me", href: "/aboutme/" },
+  { label: "currently", href: "/interests/now/" },
+  { label: "shrines", href: "/shrines/" },
+  { label: "cds", href: "/cds/" },
+  { label: "dvds", href: "/dvds/" },
+  { label: "games", href: "/games/" },
+  { label: "ffxiv ↗", href: "https://lalafell.co.uk" },
+  { label: "guestbook", href: "/guestbook/" },
+  { label: "sitemap", href: "/sitemap/" }
+] %}
+<header class="bx top">
+  <div class="stars title">
+    <img src="/assets/imgs/pond/frog-mascot.png" alt="" width="84" height="80">
+    <div>
+      {% if page.url == "/" %}<h1 class="logo">TheOnlyFrogs</h1>{% else %}<a class="logo" href="/">TheOnlyFrogs</a>{% endif %}
+      <p>~ a cosy lilypad on the personal web ~</p>
+    </div>
+    <img class="flip" src="/assets/imgs/pond/frog-mascot.png" alt="" width="84" height="80">
+  </div>
+  <nav aria-label="Main">
+    {% for item in pondNav %}<a href="{{ item.href }}"{% if item.href == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% if not loop.last %}<i aria-hidden="true">|</i>{% endif %}{% endfor %}
+  </nav>
+  <div class="ticker">
+    <span>★ welcome to the pond ★ my ffxiv stuff has hopped over to lalafell.co.uk ★ always under construction ★ ribbit ribbit&nbsp;</span><span aria-hidden="true">★ welcome to the pond ★ my ffxiv stuff has hopped over to lalafell.co.uk ★ always under construction ★ ribbit ribbit&nbsp;</span>
+  </div>
+</header>

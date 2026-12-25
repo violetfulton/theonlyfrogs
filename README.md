@@ -25,7 +25,7 @@ It changes constantly because that is half the fun.
 | [Games](https://theonlyfrogs.com/games/) | Game library, platform pages, activity, and physical collection data |
 | [Pokémon](https://theonlyfrogs.com/shrines/pokemon/) | Shinies, hunts, journeys, collection goals, and little victories |
 | [Animal Crossing](https://theonlyfrogs.com/shrines/animalcrossing/) | City Folk, New Leaf, and New Horizons |
-| [Final Fantasy XIV](https://theonlyfrogs.com/shrines/finalfantasyxiv/) | Aggro's achievements, wardrobe, trophy house, collections, and fishing |
+| [Final Fantasy XIV](https://lalafell.co.uk) | Aggro's achievements, wardrobe, trophy house, collections, and fishing |
 | [Sofi](https://theonlyfrogs.com/sofi/) | My searchable card cabinet |
 | [CDs](https://theonlyfrogs.com/cds/) | My Discogs collection |
 | [Physical media](https://theonlyfrogs.com/dvds/) | Films, box sets, and seasons on my shelf |
@@ -61,24 +61,13 @@ Collection data is kept together and reused across pages. Older Pokémon URLs re
 
 ## ⚔️ Final Fantasy XIV
 
-My increasingly unreasonable personal dashboard for **Aggro Phobic**.
+My FFXIV pages moved to [lalafell.co.uk](https://lalafell.co.uk). Old addresses forward there (`content/_data/ffxivMoved.js`). The achievements page stays here until it has a home over there.
 
-- Achievements and long-haul projects
-- Daily and weekly checklists
-- Mounts, minions, and orchestrion collections
-- Gil goals and collectible shopping
-- Aggro's Wardrobe, glamour hunts, and glam projects
-- A trophy house museum, furniture goals, and aquariums
-- Screenshots and memories
-- **FroggyFish** 🎣
+## 📖 Guestbook and frog counter
 
-### 🐸 FroggyFish
+`worker/index.js` runs both on Cloudflare, with a D1 database set up by `migrations/`. New guestbook messages wait for approval at `/guestbook/admin/`.
 
-[FroggyFish](https://theonlyfrogs.com/shrines/finalfantasyxiv/fishing/) tracks my big-fishing journey, with caught and missing totals, upcoming windows, search and filters, and a gallery of catches.
-
-The page reads live data from a separate Cloudflare Worker API. In-game syncing and the companion Twitch / OBS integrations are separate parts of the FroggyFish project; running this website alone doesn't start them.
-
-Fish windows are opportunities rather than guarantees. Bait, weather, and prerequisites still get the final say. Usually followed by a fish escaping.
+To try them locally: copy `.dev.vars.example` to `.dev.vars`, then `npm run preview`.
 
 ## 🃏 Sofi card cabinet
 
@@ -121,11 +110,9 @@ Integrations vary by page and configuration:
 | Anime | MyAnimeList |
 | Retro achievements | RetroAchievements |
 | Pokémon | CSV sheets and local collection data |
-| FFXIV | Local exports, manual data, and data loaders |
-| Big fishing | FroggyFish API and Sisipu forecasts |
 | Sofi | Local card exports and hosted artwork |
 
-Much of the site is generated at build time. Some widgets fetch data in the browser, including FroggyFish, so a static site build doesn't freeze every widget until the next deploy.
+Much of the site is generated at build time. Some widgets fetch data in the browser, so a static site build doesn't freeze every widget until the next deploy.
 
 ## 📁 where things live
 
@@ -138,8 +125,8 @@ Source paths and public URLs aren't always the same: templates use `permalink` t
 | `content/_scripts/` | Data fetchers and helper scripts |
 | `content/assets/` | CSS, JavaScript, images, and other assets |
 | `content/interests/games/` | Game pages |
-| `content/interests/shrines/` | Pokémon, Animal Crossing, FFXIV, and other shrines |
-| `content/interests/shrines/xiv/` | FFXIV page templates |
+| `content/interests/shrines/` | Pokémon, Animal Crossing, and other shrines |
+| `worker/`, `migrations/` | Guestbook and visitor counter |
 | `content/interests/sofi/` | Sofi pages and generated card-data endpoint |
 | `content/pages/` | About, statuses, wishlist, and other personal pages |
 | `content/index.njk` | Homepage |

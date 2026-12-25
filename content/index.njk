@@ -1,232 +1,135 @@
 ---
 title: TheOnlyFrogs
-layout: base.njk
-customcss: '/assets/css/style.css'
+layout: layouts/pondBase.njk
+statusFeed: true
+lastfm: true
 ---
+<div class="cols">
+  <div class="col side">
 
-<div class="pond-page">
-
-  <header class="pond-header">
-    <div class="pond-title">
-      <img
-        class="frog-sprite frog-sprite-img"
-        src="/assets/imgs/home/frog-mascot.png"
-        alt="Pixel frog mascot"
-      >
-
-      <div>
-        <h1>TheOnlyFrogs</h1>
-        <p>a cosy lilypad on the personal web</p>
+    <section class="bx in">
+      <h2 class="name">Froggy</h2>
+      <div class="me">
+        <div class="face"><img src="/assets/imgs/pond/welcome-frog.png" alt="Pixel frog waving from a lily pad" width="126"></div>
+        <div>
+          <p>"ribbit ribbit"</p>
+          <p>she/her<br>25 years old<br>The Pond</p>
+          <p class="lit"><img class="px mid" src="/assets/imgs/graphics/frogrunning.gif" alt="" width="33" height="24"> <b>Online Now!</b></p>
+        </div>
       </div>
+      <p><b>Mood:</b> <a href="https://www.imood.com/users/onlyfrogs"><img class="mid" src="https://moods.imood.com/display/uname-onlyfrogs/fg-f6eaf1/trans-1/imood.gif" alt="The current mood of onlyfrogs at imood"></a></p>
+      <p><b>View my:</b> <a href="/statuses/">Croaks</a> | <a href="/wishlist/">Wishlist</a> | <a href="https://linktr.ee/violetfulton">Links</a></p>
+    </section>
 
-      <img
-        class="frog-sprite frog-sprite-img"
-        src="/assets/imgs/home/frog-mascot.png"
-        alt=""
-      >
-    </div>
+    <section class="bx gr">
+      <h2 class="hd">Contacting Froggy</h2>
+      <div class="contact">
+        <a href="/guestbook/">✎ Sign guestbook</a>
+        <a href="#button">♥ Add my button</a>
+        <a href="/statuses/">☁ Read croaks</a>
+        <a href="https://www.imood.com/users/onlyfrogs">☺ Check mood</a>
+      </div>
+    </section>
 
-    <div class="pond-marquee">
-      <marquee behavior="scroll" direction="left" scrollamount="3">
-        welcome to my frog pond ✦ shrines ✦ collections ✦ games ✦ music ✦ physical media ✦ ffxiv ✦ animal crossing ✦ pokémon ✦ ribbit ribbit
-      </marquee>
-    </div>
-  </header>
+    <section class="bx">
+      <h2 class="hd">Froggy's Interests</h2>
+      <table class="about-table">
+        <tr><th scope="row">General</th><td>frogs (obviously), physical media, shrines, pixels, blinkies, tiny archives</td></tr>
+        <tr><th scope="row">Music</th><td>My Chemical Romance, Ashnikko, The Smiths, Tenacious D</td></tr>
+        <tr><th scope="row">Films</th><td>The Iron Giant, Twilight, KPop Demon Hunters</td></tr>
+        <tr><th scope="row">TV</th><td>Avatar: The Last Airbender, South Park, Bones</td></tr>
+        <tr><th scope="row">Games</th><td>Animal Crossing, Pokémon, <a href="https://lalafell.co.uk">Final Fantasy XIV</a></td></tr>
+      </table>
+    </section>
 
-<nav class="pond-nav" aria-label="Main navigation">
-  <a href="/aboutme/">about me</a>
-  <a href="/interests/now/">currently</a>
-  <a href="/sitemap/">sitemap</a>
-  <a href="/shrines/">shrines</a>
-  <a href="/cds/">cds</a>
-  <a href="/dvds/">dvds</a>
-  <a href="/games/">games</a>
-</nav>
+    <section class="bx gr">
+      <h2 class="hd">What's New <img class="px mid" src="/assets/imgs/graphics/frog-flash-new.gif" alt="new" width="28" height="28" style="margin: -6px 0"></h2>
+      <div class="news">
+        <div><b class="lit">25.12.26</b> brand new layout!! do u like it</div>
+        <div><b class="lit">25.12.26</b> ffxiv shrine moved out, it lives at <a href="https://lalafell.co.uk">lalafell.co.uk</a> now</div>
+      </div>
+    </section>
 
-  <div class="pond-layout">
+    <section class="bx" id="button">
+      <h2 class="hd">Link Me!</h2>
+      <div class="in center">
+        <p><img class="px" src="/assets/imgs/graphics/froggygif.gif" alt="TheOnlyFrogs button" width="88" height="31"></p>
+        <label for="code">copy this onto ur site:</label>
+        <textarea class="code" id="code" rows="6" readonly>&lt;a href="https://theonlyfrogs.com"&gt;&lt;img src="https://theonlyfrogs.com/assets/imgs/graphics/froggygif.gif" alt="TheOnlyFrogs"&gt;&lt;/a&gt;</textarea>
+      </div>
+    </section>
 
-    <aside class="pond-sidebar left">
-
-      <section class="pond-box webmaster-box">
-        <h2>Webmaster</h2>
-        <div class="pond-box-inner">
-          <img
-            class="sidebar-frog"
-            src="https://file.garden/Z-MKjN_jtlFpOvgR/frogumbrella.png"
-            alt="Cute frog with umbrella"
-          >
-
-<ul class="frog-links">
-  <li>
-    <a href="/aboutme/">
-      <img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt="">
-      about me
-    </a>
-  </li>
-
-  <li>
-    <a href="/interests/now/">
-      <img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt="">
-      currently
-    </a>
-  </li>
-
-  <li>
-    <a href="https://linktr.ee/violetfulton">
-      <img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt="">
-      linktree
-    </a>
-  </li>
-
-        </div>
-      </section>
-
-      <section class="pond-box">
-        <h2>Frog Menu</h2>
-        <div class="pond-box-inner">
-          <ul class="frog-links">
-            <li><a href="/shrines/animalcrossing/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> animal crossing</a></li>
-            <li><a href="/shrines/finalfantasyxiv/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> ffxiv</a></li>
-            <li><a href="/shrines/pokemon/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> pokémon</a></li>
-            <li><a href="/shrines/mcr/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> mcr</a></li>
-            <li><a href="/shrines/ashnikko/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> ashnikko</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="pond-box tiny-box">
-        <h2>Site Mood</h2>
-        <div class="pond-box-inner center">
-          <p>im feeling</p>
-          <a href="https://www.imood.com/users/onlyfrogs">
-            <img
-              src="https://moods.imood.com/display/uname-onlyfrogs/fg-2e7d32/trans-1/imood.gif"
-              alt="The current mood of onlyfrogs at imood"
-              border="0"
-            >
-          </a>
-        </div>
-      </section>
-
-    </aside>
-
-    <main class="pond-main">
-
-      <section class="pond-box welcome-box">
-        <h2>Welcome to the pond</h2>
-        <div class="pond-box-inner welcome-inner">
-          <img
-            class="welcome-sticker-img"
-            src="/assets/imgs/home/welcome-frog.png"
-            alt="Welcome frog"
-          >
-
-          <div class="welcome-copy">
-            <h3>Hey, I’m Froggy. Welcome to <span>TheOnlyFrogs</span>.</h3>
-
-            <p>
-              This site is my cosy little scrapbook of special interests,
-              collections, shrines, games, music, films, and fandoms.
-            </p>
-
-            <p>
-              I’m a longtime <strong>Animal Crossing</strong>,
-              <strong>Pokémon</strong>, and <strong>Final Fantasy XIV</strong>
-              fan, a physical media collector, and someone who loves building
-              little online spaces for the things that make me happy.
-            </p>
-
-            <p>
-              Expect frogs, nostalgia, game collections, CDs, DVDs, favourite
-              bands, fan pages, and plenty of cosy chaos.
-            </p>
-
-            <p class="croak">
-              Come sit on my lily pad and let’s get croaking.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <img
-        class="lily-divider"
-        src="/assets/imgs/home/lily-divider.png"
-        alt=""
-      >
-
-      <section class="pond-shelf">
-        <article class="pond-box shelf-card">
-          <h2>Latest Croak</h2>
-          <div class="pond-box-inner">
-            {% include "status-latest.njk" %}
-          </div>
-        </article>
-
-        <article class="pond-box shelf-card">
-          <h2>Now Playing</h2>
-          <div class="pond-box-inner">
-            {% include "partials/lastfmWidget.njk" %}
-          </div>
-        </article>
-      </section>
-
-    </main>
-
-    <aside class="pond-sidebar right">
-
-      <section class="pond-box">
-        <h2>Collections</h2>
-        <div class="pond-box-inner">
-          <img
-            class="signpost-img"
-            src="/assets/imgs/home/signpost.png"
-            alt="This way signpost"
-          >
-
-          <ul class="frog-links">
-            <li><a href="/games/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> game collection</a></li>
-            <li><a href="/cds/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> cd shelf</a></li>
-            <li><a href="/dvds/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> dvd shelf</a></li>
-            <li><a href="/wishlist/"><img src="/assets/imgs/home/frog-bullet.png" class="frog-bullet" alt=""> wishlist</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="pond-box">
-        <h2>Blinkie Pond</h2>
-        <div class="pond-box-inner blinkie-scroll">
-          <img class="blinkie-img" src="/assets/imgs/home/under-construction.png" alt="Under construction">
-          <img class="blinkie-img" src="/assets/imgs/home/best-viewed.png" alt="Best viewed with curiosity">
-
-          <img src="https://file.garden/Z-MKjN_jtlFpOvgR/theonlyfrogs/marquee/ilovefrogs.gif" alt="I love frogs blinkie">
-          <img src="https://file.garden/Z-MKjN_jtlFpOvgR/theonlyfrogs/marquee/d13.gif" alt="">
-          <img src="https://file.garden/Z-MKjN_jtlFpOvgR/theonlyfrogs/marquee/shb.gif" alt="">
-        </div>
-      </section>
-
-      <section class="pond-box">
-        <h2>Pond Notes</h2>
-        <div class="pond-box-inner">
-          <p class="pond-note">
-            This site is always under construction. Pages may be messy,
-            sparkly, half-finished, or full of frogs.
-          </p>
-          <p class="stamp">best viewed with curiosity</p>
-        </div>
-      </section>
-
-    </aside>
-
+    <section class="bx gr">
+      <h2 class="hd">Blinkie Pond</h2>
+      <div class="blinkies">
+        <img src="/assets/imgs/graphics/ilovefrogs.gif" alt="I love frogs stamp">
+        <img src="/assets/imgs/graphics/d13.gif" alt="My Scandalous Romance stamp">
+        <img src="/assets/imgs/graphics/frogstamp.gif" alt="Frog stamp">
+        <img src="/assets/imgs/graphics/under construction 7.gif" alt="Caution, this site under construction">
+        <img src="/assets/imgs/ash/blinkies/blinkie1.gif" alt="Ashnikko blinkie">
+        <img src="/assets/imgs/ash/blinkies/blinkie3.gif" alt="Ashnikko lyric blinkie">
+      </div>
+    </section>
   </div>
 
-  <footer class="pond-footer">
-    <img
-      class="footer-frogs-img"
-      src="/assets/imgs/home/footer-frogs.png"
-      alt="Footer frogs on lily pads"
-    >
+  <div class="col wide">
+    <section class="bx network">Froggy is in your extended pond</section>
 
-    <p>made with frogs, greens, shrines, and too many collections 🐸</p>
-  </footer>
+    <section class="bx">
+      <h2 class="hd">♫ Now Playing</h2>
+      <div class="in stars"><div id="now-playing"><p>Loading your tunes...</p></div></div>
+    </section>
 
+    <section class="bx">
+      <h2 class="hd">Froggy's Latest Croak</h2>
+      <div class="in">
+        <div data-status-feed="latest"><p>Loading croak...</p></div>
+        <p style="margin-top: 8px"><a href="/statuses/">View all croaks</a></p>
+      </div>
+    </section>
+
+    <section class="bx gr">
+      <h2 class="hd">Froggy's Blurbs</h2>
+      <div class="in">
+        <h3>About me:</h3>
+        <p>Hey, I'm Froggy. This site is my cosy little scrapbook of special interests, collections, shrines, games, music, films, and fandoms.</p>
+        <p>Expect frogs, nostalgia, game collections, CDs, DVDs, favourite bands, fan pages, and plenty of cosy chaos.</p>
+        <p>Come sit on my lily pad and let's get croaking.</p>
+        <h3>Who I'd like to meet:</h3>
+        <p>frog people, shrine makers, and anyone with too many CDs</p>
+        <img class="divider" src="/assets/imgs/pond/lily-divider.png" alt="" width="380" height="52">
+      </div>
+    </section>
+
+    <section class="bx">
+      <h2 class="hd">Froggy's Friend Space (Top 8)</h2>
+      <p style="margin: 0; padding: 8px 12px 0">Froggy has <b class="lit">8</b> shrines and shelves.</p>
+      <div class="top8">
+        <a href="/shrines/animalcrossing/">Animal Crossing<span class="pic" style="background: #bfe8a0"><img class="px" src="/assets/imgs/graphics/animal-crossing-leif.gif" alt="" style="height: 74px"></span></a>
+        <a href="/shrines/pokemon/">Pokémon<span class="pic" style="background: #fff"><img src="/assets/imgs/graphics/pokeball.gif" alt=""></span></a>
+        <a href="/shrines/mcr/">MCR<span class="pic" style="background: #b3122a"><img src="/assets/imgs/graphics/d13.gif" alt="" width="86"></span></a>
+        <a href="/shrines/twilight/">Twilight<span class="pic" style="background: #000"><img src="/assets/imgs/graphics/twilight-apple.png" alt="" width="84"></span></a>
+        <a href="/shrines/ashnikko/">Ashnikko<span class="pic" style="background: #58c7f0"><img class="px" src="/assets/imgs/graphics/lollipop.gif" alt="" style="height: 76px"></span></a>
+        <a href="/cds/">CD Shelf<span class="pic" style="background: #3b1d52"><img class="px" src="/assets/imgs/graphics/cd 12.gif" alt="" width="64"></span></a>
+        <a href="/dvds/">DVD Shelf<span class="pic" style="background: #f3c7dd"><img src="/assets/imgs/graphics/tv_by_subtlymeloncholy_on_tumblr.gif" alt="" width="86"></span></a>
+        <a href="/games/">Game Shelf<span class="pic" style="background: #d9f5b0"><img class="px" src="/assets/imgs/graphics/gba.png" alt="" width="64"></span></a>
+      </div>
+      <p style="padding: 0 12px 10px; text-align: right"><a href="/shrines/">View all of Froggy's shrines</a></p>
+    </section>
+
+    <section class="lala">
+      <h2>~ sister site ~</h2>
+      <a class="big" href="https://lalafell.co.uk">lalafell.co.uk</a>
+      <p>all my Final Fantasy XIV stuff lives here now: glams, housing, big fish, gil and general Aggro Phobic chaos</p>
+      <p><a href="https://lalafell.co.uk" style="text-decoration: underline">click here to visit &raquo;</a></p>
+    </section>
+
+    <section class="bx gr">
+      <h2 class="hd">Froggy's Guestbook</h2>
+      <div class="in">
+        <div data-guestbook="3"><p>Loading guestbook...</p></div>
+        <p style="margin-top: 8px"><a href="/guestbook/">Sign it / read them all</a></p>
+      </div>
+    </section>
+  </div>
 </div>
