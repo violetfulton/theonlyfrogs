@@ -61,7 +61,7 @@ Collection data is kept together and reused across pages. Older Pokémon URLs re
 
 ## ⚔️ Final Fantasy XIV
 
-My FFXIV pages moved to [lalafell.co.uk](https://lalafell.co.uk). Old addresses forward there (`content/_data/ffxivMoved.js`). The achievements page stays here until it has a home over there.
+My FFXIV pages moved to [lalafell.co.uk](https://lalafell.co.uk). Old addresses forward there (`content/_data/ffxivMoved.js`).
 
 ## 📖 Guestbook and frog counter
 
