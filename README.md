@@ -67,6 +67,8 @@ My FFXIV pages moved to [lalafell.co.uk](https://lalafell.co.uk). Old addresses 
 
 `worker/index.js` runs both on Cloudflare, with a D1 database set up by `migrations/`. New guestbook messages wait for approval at `/guestbook/admin/`.
 
+`npm run cloudflare` builds the site and puts it live from your own computer. Pushing to `main` does the same from GitHub, as does the Monday refresh.
+
 To try them locally: copy `.dev.vars.example` to `.dev.vars`, then `npm run preview`.
 
 ## 🃏 Sofi card cabinet
@@ -91,7 +93,7 @@ I just like looking at all my stuff.
 | Templates | Nunjucks and Markdown |
 | Data and scripts | Node.js, JavaScript, JSON, and CSV |
 | Browser | CSS and JavaScript |
-| Hosting | Neocities |
+| Hosting | Cloudflare Workers |
 | Builds and deployment | GitHub Actions |
 | Live fishing data | Separate FroggyFish Cloudflare Worker API |
 
@@ -132,7 +134,7 @@ Source paths and public URLs aren't always the same: templates use `permalink` t
 | `content/index.njk` | Homepage |
 | `tools/sofi/` | Local Sofi management tools |
 | `.cache/` | Cached external responses |
-| `.github/workflows/neocities.yml` | Production build and deployment |
+| `.github/workflows/deploy.yml` | Production build and deployment |
 | `.nvmrc` | Project Node.js version |
 | `eleventy.config.mjs` | Eleventy configuration |
 | `public/` | Generated site output |
@@ -221,7 +223,7 @@ This is a reference list, not a promise that every loader needs every value. Che
 
 Playnite defaults to `content/_data/playnite-library.json`; `PLAYNITE_LIBRARY_PATH` can point to another export.
 
-Production credentials and settings are supplied through GitHub Actions secrets and variables. `NEOCITIES_API_KEY` is a deployment secret, not a requirement for viewing the site locally. Local `.env` values are not automatically available to GitHub Actions.
+Production credentials and settings are supplied through GitHub Actions secrets and variables. `CLOUDFLARE_API_TOKEN` is a deployment secret, not a requirement for viewing the site locally. Local `.env` values are not automatically available to GitHub Actions.
 
 ## 🧊 caching and updates
 
@@ -233,7 +235,7 @@ When updating dependencies, keep `package.json` and `package-lock.json` together
 
 ## 🚀 deployment
 
-GitHub Actions builds the site and deploys `public/` to **Neocities**:
+GitHub Actions builds the site and deploys `public/` to **Cloudflare**:
 
 - On pushes to `main`
 - When the workflow is started manually

@@ -15,8 +15,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: neocities-production
-  cancel-in-progress: true
+  group: production
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -97,12 +97,10 @@ jobs:
       # DEPLOY
       # --------------------------------
 
-      - name: Deploy to Neocities
-        uses: bcomnes/deploy-to-neocities@v3
-        with:
-          api_key: ${{ secrets.NEOCITIES_API_KEY }}
-          dist_dir: public
-          cleanup: true
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy
 
       # --------------------------------
       # SUCCESS
@@ -121,7 +119,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
           MESSAGE=$(cat <<EOF
-          ✅ **Neocities Deploy Successful!**
+          ✅ **theonlyfrogs.com Deploy Successful!**
 
           Repository: ${{ github.repository }}
           Workflow: ${{ github.workflow }}
@@ -158,11 +156,11 @@ jobs:
           server_port: 465
           username: ${{ secrets.NOTIFY_EMAIL_USER }}
           password: ${{ secrets.NOTIFY_EMAIL_PASS }}
-          subject: "🚨 Neocities Deploy Failed!"
+          subject: "🚨 theonlyfrogs.com Deploy Failed!"
           to: "violet@theonlyfrogs.com"
-          from: "Neocities Bot <violet@theonlyfrogs.com>"
+          from: "TheOnlyFrogs Bot <violet@theonlyfrogs.com>"
           body: |
-            ❌ The Neocities deploy workflow failed.
+            ❌ The theonlyfrogs.com deploy workflow failed.
 
             Repository: ${{ github.repository }}
             Workflow: ${{ github.workflow }}
@@ -174,7 +172,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
           MESSAGE=$(cat <<EOF
-          🚨 **Neocities Deploy Failed!**
+          🚨 **theonlyfrogs.com Deploy Failed!**
 
           Repository: ${{ github.repository }}
           Workflow: ${{ github.workflow }}
