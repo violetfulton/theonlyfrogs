@@ -3,6 +3,13 @@
   "name": "theonlyfrogs-site",
   "account_id": "241b79225d1a65b235c420e3969c1bf2", // Tim's account: theonlyfrogs.com and img.theonlyfrogs.com live there
   "main": "worker/index.js",
+  // Sends the domain to this site instead of Neocities. The DNS, email and img. settings aren't touched.
+  // To go back to Neocities: delete both routes in the Cloudflare dashboard.
+  "routes": [
+    { "pattern": "theonlyfrogs.com/*", "zone_name": "theonlyfrogs.com" },
+    { "pattern": "www.theonlyfrogs.com/*", "zone_name": "theonlyfrogs.com" }
+  ],
+  "workers_dev": true,
   "compatibility_date": "2026-09-01",
   "assets": {
     "directory": "./public",

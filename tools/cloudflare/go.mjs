@@ -1,6 +1,5 @@
-// npm run cloudflare: builds the site and puts it on Cloudflare.
+// npm run cloudflare: builds the site and puts it live on theonlyfrogs.com.
 // The first run also makes the guestbook database and asks for your guestbook password.
-// It does not touch theonlyfrogs.com: the site gets its own workers.dev address.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 
@@ -11,7 +10,7 @@ function run(command, args, { capture = false } = {}) {
   const result = spawnSync(command, args, { encoding: "utf8", stdio: ["inherit", capture ? "pipe" : "inherit", "inherit"] });
   if (result.status !== 0) {
     if (capture && result.stdout) console.error(result.stdout);
-    console.error(`\nStopped at: ${command} ${args.join(" ")}\nNothing on theonlyfrogs.com has changed.`);
+    console.error(`\nStopped at: ${command} ${args.join(" ")}`);
     process.exit(1);
   }
   return result.stdout;
@@ -52,4 +51,4 @@ if (!list(["secret", "list", "--format", "json"]).some((secret) => secret.name =
   wrangler(["secret", "put", "GUESTBOOK_KEY"]);
 }
 
-step("Done! The address is the workers.dev one just above.");
+step("Done! https://theonlyfrogs.com is up to date.");
