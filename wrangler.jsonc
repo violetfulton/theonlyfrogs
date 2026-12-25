@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "theonlyfrogs",
-  "account_id": "3dc54f969424889dbe8266681730650b", // Violet's account
+  "name": "theonlyfrogs-site",
+  "account_id": "241b79225d1a65b235c420e3969c1bf2", // Tim's account: theonlyfrogs.com and img.theonlyfrogs.com live there
   "main": "worker/index.js",
   "compatibility_date": "2026-09-01",
   "assets": {
@@ -12,6 +12,6 @@
   },
   "d1_databases": [
     // database_id gets filled in when the database is made on Cloudflare
-    { "binding": "DB", "database_name": "theonlyfrogs", "database_id": "local-only", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "theonlyfrogs-guestbook", "database_id": "local-only", "migrations_dir": "migrations" }
   ]
 }

@@ -4,7 +4,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 
-const NAME = "theonlyfrogs";
+const NAME = "theonlyfrogs-guestbook"; // same as database_name in wrangler.jsonc
 const CONFIG = "wrangler.jsonc";
 
 function run(command, args, { capture = false } = {}) {
