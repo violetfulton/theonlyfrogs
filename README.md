@@ -67,7 +67,7 @@ My FFXIV pages moved to [lalafell.co.uk](https://lalafell.co.uk). Old addresses 
 
 `worker/index.js` runs both on Cloudflare, with a D1 database set up by `migrations/`. New guestbook messages wait for approval at `/guestbook/admin/`.
 
-`npm run cloudflare` builds the site and puts it live from your own computer. Pushing to `main` does the same from GitHub, as does the Monday refresh.
+`npm run cloudflare` builds the site and puts it live from your own computer. Pushing to `main` does the same from GitHub.
 
 To try them locally: copy `.dev.vars.example` to `.dev.vars`, then `npm run preview`.
 
@@ -239,7 +239,6 @@ GitHub Actions builds the site and deploys `public/` to **Cloudflare**:
 
 - On pushes to `main`
 - When the workflow is started manually
-- Every Monday at **05:15 UTC**
 
 The workflow reads Node from `.nvmrc`, installs dependencies with `npm ci`, attempts a Discogs refresh, and runs the Eleventy build before deployment.
 
