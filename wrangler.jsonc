@@ -12,6 +12,6 @@
   },
   "d1_databases": [
     // database_id gets filled in when the database is made on Cloudflare
-    { "binding": "DB", "database_name": "theonlyfrogs-guestbook", "database_id": "local-only", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "theonlyfrogs-guestbook", "database_id": "e4448736-c5a8-4f47-8c2d-0feeae0adfd6", "migrations_dir": "migrations" }
   ]
 }
