@@ -1,5 +1,5 @@
 // content/_scripts/fetchGameCovers.mjs
-// Finds covers on SteamGridDB for games on the shelf that don't have one yet.
+// Finds covers on SteamGridDB for games on either shelf that don't have one yet.
 // The games come from the "Froggy's Game Shelf" Google Sheet.
 //
 // Run:
@@ -196,13 +196,15 @@ function removeOldCover(entry) {
 }
 
 async function loadShelf() {
-  const response = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=Shelf&headers=1`);
-  if (!response.ok) throw new Error(`Could not read the game sheet: ${response.status}`);
   const games = new Map();
-  for (const row of parse(await response.text(), { columns: true, skip_empty_lines: true, relax_column_count: true, trim: true })) {
-    const title = text(row.Title);
-    const platform = text(row.Console) || "Other";
-    if (title) games.set(identityKey(title, platform), { title, platform, key: identityKey(title, platform) });
+  for (const tab of ["Physical", "Digital"]) {
+    const response = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=${tab}&headers=1`);
+    if (!response.ok) throw new Error(`Could not read the game sheet: ${response.status}`);
+    for (const row of parse(await response.text(), { columns: true, skip_empty_lines: true, relax_column_count: true, trim: true })) {
+      const title = text(row.Title);
+      const platform = text(row.Console) || "Other";
+      if (title) games.set(identityKey(title, platform), { title, platform, key: identityKey(title, platform) });
+    }
   }
   return games;
 }
@@ -215,7 +217,7 @@ async function main() {
   }
 
   const games = await loadShelf();
-  console.log(`🎮 Found ${games.size} games on the shelf.`);
+  console.log(`🎮 Found ${games.size} games on the shelves.`);
 
   const manifest = readManifest();
   let fetched = 0;

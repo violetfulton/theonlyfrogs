@@ -107,12 +107,13 @@ function parseCsv(text) {
 
 async function games(url, env, ctx) {
   const cache = caches.default;
-  const freshKey = new URL("/api/games", url).href;
-  const savedKey = new URL("/api/games?last-good", url).href;
+  const tab = url.searchParams.get("shelf") === "digital" ? "Digital" : "Physical"; // the two tabs in the sheet
+  const freshKey = new URL(`/api/games?shelf=${tab}`, url).href;
+  const savedKey = new URL(`/api/games?shelf=${tab}&last-good`, url).href;
   const fresh = await cache.match(freshKey);
   if (fresh) return json(await fresh.json());
 
-  const sheet = `https://docs.google.com/spreadsheets/d/${env.GAMES_SHEET}/gviz/tq?tqx=out:csv&sheet=Shelf&headers=1`;
+  const sheet = `https://docs.google.com/spreadsheets/d/${env.GAMES_SHEET}/gviz/tq?tqx=out:csv&sheet=${tab}&headers=1`;
   try {
     const res = await fetch(sheet);
     if (!res.ok || !(res.headers.get("content-type") || "").includes("csv")) throw new Error(`sheet said ${res.status}`);

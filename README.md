@@ -22,7 +22,7 @@ It changes constantly because that is half the fun.
 | --- | --- |
 | [Home](https://theonlyfrogs.com/) | A little overview of me and whatever currently has my attention |
 | [Currently](https://theonlyfrogs.com/interests/now/) | Playing, watching, listening, and other current interests |
-| [Games](https://theonlyfrogs.com/games/) | The physical games on my shelf |
+| [Games](https://theonlyfrogs.com/games/) | The physical games on my shelf, plus a [digital shelf](https://theonlyfrogs.com/games/digital/) for ones I paid for |
 | [Pokémon](https://theonlyfrogs.com/shrines/pokemon/) | Shinies, hunts, journeys, collection goals, and little victories |
 | [Animal Crossing](https://theonlyfrogs.com/shrines/animalcrossing/) | City Folk, New Leaf, and New Horizons |
 | [Final Fantasy XIV](https://lalafell.co.uk) | Aggro's achievements, wardrobe, trophy house, collections, and fishing |
@@ -34,7 +34,7 @@ It changes constantly because that is half the fun.
 
 The discs, carts and boxes on my shelf, with what I'm playing, what I've finished, and my favourites.
 
-The list is a Google Sheet called **Froggy's Game Shelf**. The site reads it live, so a new row shows up on `/games/` after a few minutes with no rebuild. The sheet has to stay shared as "anyone with the link can view"; its ID is in `wrangler.jsonc`.
+The lists are two tabs, **Physical** and **Digital**, in a Google Sheet called **Froggy's Game Shelf**. Digital is only for games I've spent money on. The site reads it live, so a new row shows up on `/games/` after a few minutes with no rebuild. The sheet has to stay shared as "anyone with the link can view"; its ID is in `wrangler.jsonc`.
 
 Covers are saved in the repo and matched by title and console. For a game without one, run `npm run fetch:game-covers`, then commit and push.
 
@@ -106,7 +106,7 @@ Integrations vary by page and configuration:
 | Music | Last.fm |
 | CDs | Discogs |
 | Game activity | Steam |
-| Physical games | Google Sheet, with covers from SteamGridDB |
+| Game shelves | Google Sheet, with covers from SteamGridDB |
 | Watching and physical-media data | Simkl loaders; TMDb metadata where configured |
 | Anime | MyAnimeList |
 | Retro achievements | RetroAchievements |

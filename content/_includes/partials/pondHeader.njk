@@ -20,7 +20,7 @@
     <img class="px flip" src="/assets/imgs/pond/frog-mascot.gif" alt="" width="88" height="86">
   </div>
   <nav aria-label="Main">
-    {% for item in pondNav %}<a href="{{ item.href }}"{% if item.href == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% if not loop.last %}<i aria-hidden="true">|</i>{% endif %}{% endfor %}
+    {% for item in pondNav %}<a href="{{ item.href }}"{% if item.href == page.url or (item.href == "/games/" and page.url == "/games/digital/") %} aria-current="page"{% endif %}>{{ item.label }}</a>{% if not loop.last %}<i aria-hidden="true">|</i>{% endif %}{% endfor %}
   </nav>
   <div class="ticker">
     <span>★ welcome to the pond ★ my ffxiv stuff has hopped over to lalafell.co.uk ★ always under construction ★ ribbit ribbit&nbsp;</span><span aria-hidden="true">★ welcome to the pond ★ my ffxiv stuff has hopped over to lalafell.co.uk ★ always under construction ★ ribbit ribbit&nbsp;</span><span aria-hidden="true">★ welcome to the pond ★ my ffxiv stuff has hopped over to lalafell.co.uk ★ always under construction ★ ribbit ribbit&nbsp;</span>

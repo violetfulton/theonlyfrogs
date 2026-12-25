@@ -1,19 +1,39 @@
 ---
 layout: layouts/pondBase.njk
-title: "Games"
-permalink: /games/
+shelves:
+  - key: physical
+    url: /games/
+    title: Games
+    heading: "Froggy's Game Shelf"
+    about: "the discs, carts and boxes that are actually on my shelf."
+  - key: digital
+    url: /games/digital/
+    title: Digital Games
+    heading: "Froggy's Digital Shelf"
+    about: "no boxes, just downloads. only games I've spent money on make it onto this one!"
+pagination:
+  data: shelves
+  size: 1
+  alias: gameShelf
+  addAllPagesToCollections: true
+permalink: "{{ gameShelf.url }}"
+eleventyComputed:
+  title: "{{ gameShelf.title }}"
 ---
 <section class="bx">
-  <h1 class="hd">Froggy's Game Shelf</h1>
+  <h1 class="hd">{{ gameShelf.heading }}</h1>
   <div class="in stars center">
     <p><img src="/assets/imgs/graphics/gba.png" alt="" class="px" width="128" height="88"></p>
-    <p>the discs, carts and boxes that are actually on my shelf.</p>
-    <p data-games-total>counting the boxes...</p>
+    <p>{{ gameShelf.about }}</p>
+    <p data-games-total>counting the games...</p>
   </div>
 </section>
 
-<section class="bx gr" data-shelf data-shelf-wait data-games>
+<section class="bx gr" data-shelf data-shelf-wait data-games="{{ gameShelf.key }}">
   <h2 class="hd">Flick through the shelf</h2>
+  <nav class="tabs" aria-label="Game shelves">
+    {% for s in shelves %}<a href="{{ s.url }}"{% if s.key == gameShelf.key %} aria-current="page"{% endif %}>{{ s.key }}</a>{% endfor %}
+  </nav>
   <div class="in">
     <form class="shelf-tools four" role="search">
       <div><label for="shelf-find">Find a game</label><input id="shelf-find" type="search" placeholder="search the shelf…" autocomplete="off" data-shelf-find></div>

@@ -14,7 +14,7 @@
   const slug = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
   try {
-    const [shelfRes, coverRes] = await Promise.all([fetch("/api/games"), fetch("/games/covers.json")]);
+    const [shelfRes, coverRes] = await Promise.all([fetch(`/api/games?shelf=${shelf.dataset.games}`), fetch("/games/covers.json")]);
     if (!shelfRes.ok) throw new Error(`shelf ${shelfRes.status}`);
     const { games } = await shelfRes.json();
     const covers = coverRes.ok ? await coverRes.json() : {};
