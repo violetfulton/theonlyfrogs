@@ -1,7 +1,7 @@
 import fs from "node:fs";
 
 // Which cards go where on /sofi/. A card lands in the first group that matches.
-const leaveOut = ["fsft", "burn"]; // these tags never show up on the page
+const leaveOut = ["fsft", "burn", "collection"]; // these tags never show up on the page
 const selling = ["ag6oaw", "a63mqt", "a68jn4", "bhj22d", "a89e80"]; // up for sale, so left out too
 const groups = [
   { key: "show", title: "The show-offs", about: "my favourites, and the ones I love showing people.", match: (card, has) => card.favourite || has("showoff") },

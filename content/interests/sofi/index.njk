@@ -17,7 +17,7 @@ permalink: /sofi/
   <h1 class="hd">Froggy's Sofi Cards</h1>
   <div class="in stars center">
     <p>my collection from <a href="https://sofi.gg/" target="_blank" rel="noopener noreferrer">Sofi</a>, the Discord card game.</p>
-    <p><b class="lit">{{ sofiShelf.total.toLocaleString("en-GB") }}</b> cards from <b class="lit">{{ sofiShelf.list.length.toLocaleString("en-GB") }}</b> series. the special ones are on show, and <a href="#everything">everything else is in the list</a>.</p>
+    <p><b class="lit">{{ sofiShelf.total.toLocaleString("en-GB") }}</b> cards from <b class="lit">{{ sofiShelf.list.length.toLocaleString("en-GB") }}</b> series. the special ones are on show, and <a href="#everything">the rest are in the list</a>.</p>
     <p><button type="button" class="btn" data-draw hidden>✦ draw a card ✦</button></p>
   </div>
 </section>
@@ -40,7 +40,7 @@ permalink: /sofi/
 {% endfor %}
 
 <section class="bx gr" id="everything" data-everything>
-  <h2 class="hd">Everything I own</h2>
+  <h2 class="hd">The big list</h2>
   <div class="in">
     <form role="search" data-tools hidden>
       <label for="sofi-find">Have I got...</label>

@@ -101,7 +101,7 @@ if (cards.length) {
     const head = make("summary", `${name} `);
     head.append(make("span", `(${owned.length})`));
     node.append(head);
-    // the rows are only made when a series is opened, so 8,000 cards don't slow the page down
+    // the rows are only made when a series is opened, so a long list doesn't slow the page down
     node.addEventListener("toggle", () => { if (node.open && !node.querySelector("table")) node.append(table(owned)); });
     if (opened) node.open = true;
     return node;
@@ -125,7 +125,7 @@ if (cards.length) {
     const total = found.reduce((sum, series) => sum + series.owned.length, 0);
     count.textContent = total
       ? `yes! ${total.toLocaleString("en-GB")} ${total === 1 ? "card" : "cards"} in ${found.length} series${found.length > MOST ? ` (showing the first ${MOST})` : ""}`
-      : "not yet! no cards like that.";
+      : "nothing like that on the list!";
     list.replaceChildren(...found.slice(0, MOST).map((series) => shelf(series, total <= 100)));
   }
 
