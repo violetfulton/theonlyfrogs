@@ -19,11 +19,20 @@ export default function () {
   const events = new Map(read("sofiEvents").map((event) => [event.id, `${event.name} ${event.year}`]));
   const cards = read("sofiCards").filter((card) => !selling.includes(card.code) && !card.tags.some((tag) => leaveOut.includes(tag)));
 
+  // one of each frog on show, my lowest gen. Animal Crossing frogs are all welcome
+  const best = new Map();
+  const frogName = (card) => `${card.character}|${card.series}`;
+  const isSpare = (card) => card.tags.includes("frog") && best.get(frogName(card)) !== card;
+  for (const card of cards) {
+    const current = best.get(frogName(card));
+    if (!current || (card.gen || 1e9) < (current.gen || 1e9)) best.set(frogName(card), card);
+  }
+
   const shelves = groups.map((group) => ({ ...group, cards: [] }));
   const special = [];
   const series = new Map();
   for (const card of cards) {
-    const shelf = shelves.find((group) => group.match(card, (...tags) => tags.some((tag) => card.tags.includes(tag))));
+    const shelf = !isSpare(card) && shelves.find((group) => group.match(card, (...tags) => tags.some((tag) => card.tags.includes(tag))));
     if (shelf) {
       const eventName = card.event ? events.get(card.event) || card.event : card.isEvent ? "yes" : "";
       const shown = {
