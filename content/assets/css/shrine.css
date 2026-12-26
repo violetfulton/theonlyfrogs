@@ -409,6 +409,51 @@
 }
 
 
+/* Sofi */
+
+.shrine-sofi {
+  color: #3a1a2c;
+
+  background:
+    radial-gradient(#ffb3d8 3px, transparent 4px) 0 0 / 26px 26px,
+    #ffe3f1;
+
+  border-color: #ff9acb;
+}
+
+.shrine-sofi .shrine-sticker,
+.shrine-sofi .shrine-enter {
+  background: #b23a7c;
+  border-color: #ffc4e1;
+}
+
+.card-fan img {
+  height: 112px;
+  max-height: none;
+  margin: 0 -9px;
+}
+
+.card-fan img:first-child {
+  transform: rotate(-12deg) translateY(6px);
+}
+
+.card-fan img:nth-child(2) {
+  z-index: 1;
+}
+
+.card-fan img:last-child {
+  transform: rotate(12deg) translateY(6px);
+}
+
+.shrine-card:hover .card-fan img:first-child {
+  transform: rotate(-18deg) translate(-6px, 6px);
+}
+
+.shrine-card:hover .card-fan img:last-child {
+  transform: rotate(18deg) translate(6px, 6px);
+}
+
+
 /* =========================================================
    WHY SHRINES?
    ========================================================= */
