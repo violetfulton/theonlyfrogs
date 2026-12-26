@@ -31917,7 +31917,9 @@
     "glow": "",
     "note": "",
     "image": "",
-    "tags": [],
+    "tags": [
+      "collection"
+    ],
     "favourite": false,
     "added": "2026-12-26"
   },
