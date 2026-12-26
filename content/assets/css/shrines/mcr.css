@@ -24,6 +24,7 @@ body { background: #171214 repeating-linear-gradient(90deg, #171214 0 38px, #1f1
 .ticket .in { background: #e9e1d4; color: #2a1c1e; border-top: 3px dashed #0c0a0b; }
 .stamp { display: inline-block; margin-top: 4px; padding: 1px 8px; font-weight: bold; color: #a01024; border: 2px solid #a01024; transform: rotate(-3deg); }
 .story p { max-width: 68ch; }
+.story img, .murder { display: block; width: 100%; max-width: 440px; height: auto; margin: 4px auto 10px; border: 2px solid var(--pink); }
 
 /* one look for each era */
 .eras { display: grid; gap: 4px; padding: 4px; }
@@ -44,13 +45,17 @@ body { background: #171214 repeating-linear-gradient(90deg, #171214 0 38px, #1f1
 .parade h3 { font-family: Georgia, "Times New Roman", serif; font-size: 26px; letter-spacing: 1px; }
 .parade .cover { border: 3px double #cfcac0; }
 .march { flex: none; }
-.danger { color: #12141a; background: linear-gradient(115deg, #ffe02e 70%, #ff3d2e 70.2% 79%, #12b5b0 79.2%); }
+.era-gif { flex: none; width: 210px; height: auto; border: 2px solid currentColor; }
+.danger { color: #12141a; background: linear-gradient(115deg, #ffe02e 73%, #ff3d2e 73.2% 82%, #12b5b0 82.2%); }
 .danger > div { flex: 0 1 380px; }
 .danger h3 { font-family: Impact, "Arial Narrow Bold", sans-serif; font-weight: normal; font-size: 24px; }
 .danger .cover { border: 4px solid #12141a; transform: rotate(-3deg); }
 
 .band { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 8px; margin: 0; padding: 10px; list-style: none; }
 .band li { padding: 10px; background: #1c1517; border: 1px solid #5b2a33; }
+.band li > img { float: right; width: 120px; height: auto; margin: 0 0 8px 10px; }
+.band table { clear: none; }
+.band .first > img { width: 170px; }
 .band .first { border: 2px solid var(--green-lit); }
 .band h3 { margin: 0 0 6px; font: normal 24px "Leander", Georgia, serif; }
 .band .about-table th { width: 62px; }
@@ -63,6 +68,8 @@ body { background: #171214 repeating-linear-gradient(90deg, #171214 0 38px, #1f1
   .era > div { flex-basis: 170px; }
   .era .cover { width: 96px; height: 96px; }
   .march { margin: 0 auto; }
-  .danger { background: linear-gradient(170deg, #ffe02e 78%, #ff3d2e 78.3% 86%, #12b5b0 86.3%); padding-bottom: 60px; }
+  .era-gif { width: 100%; }
+  .parade .era-gif { width: calc(100% - 121px); }
+  .danger { background: linear-gradient(170deg, #ffe02e 56%, #ff3d2e 56.3% 70%, #12b5b0 70.3%); }
 }
 @media (prefers-reduced-motion: reduce) { .playing .record-disc { animation: none; } }

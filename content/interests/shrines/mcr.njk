@@ -5,14 +5,14 @@ customcss: /assets/css/shrines/mcr.css
 permalink: /shrines/mcr/
 eras:
   - { key: bullets, year: 2002, name: "I Brought You My Bullets, You Brought Me Your Love", cd: "I Brought You My Bullets, You Brought Me Your Love", say: "raw and unpolished, but it has a certain charm. a great introduction to the band's early sound." }
-  - { key: revenge, year: 2004, name: "Three Cheers for Sweet Revenge", cd: "Three Cheers For Sweet Revenge", fave: true, say: "hands down my favourite. raw, emotional, and captures the essence of youthful angst perfectly." }
-  - { key: parade, year: 2006, name: "The Black Parade", cd: "The Black Parade", say: "a rock opera masterpiece. the storytelling and theatricality are unmatched." }
-  - { key: danger, year: 2010, name: "Danger Days: The True Lives of the Fabulous Killjoys", cd: "Danger Days: The True Lives Of The Fabulous Killjoys", say: "a departure from their earlier sound, but it's incredibly fun and vibrant." }
+  - { key: revenge, year: 2004, name: "Three Cheers for Sweet Revenge", cd: "Three Cheers For Sweet Revenge", fave: true, gif: /assets/imgs/mcr/giphy-downsized.gif, say: "hands down my favourite. raw, emotional, and captures the essence of youthful angst perfectly." }
+  - { key: parade, year: 2006, name: "The Black Parade", cd: "The Black Parade", gif: /assets/imgs/mcr/b6b200847a20bdb0c2a3f1f9e4e3bb2f.gif, say: "a rock opera masterpiece. the storytelling and theatricality are unmatched." }
+  - { key: danger, year: 2010, name: "Danger Days: The True Lives of the Fabulous Killjoys", cd: "Danger Days: The True Lives Of The Fabulous Killjoys", gif: /assets/imgs/mcr/tumblr_omeznzHouW1vmqqyso7_500.webp, say: "a departure from their earlier sound, but it's incredibly fun and vibrant." }
 band:
-  - { name: Frank Iero, role: rhythm guitar, killjoy: Fun Ghoul, solo: "frnkiero andthe cellabration, the Patience, the Future Violents, L.S. Dunes", say: "my first crush!", first: true }
-  - { name: Gerard Way, role: vocals, killjoy: Party Poison, solo: "Hesitant Alien, and he wrote The Umbrella Academy comics" }
+  - { name: Frank Iero, gif: /assets/imgs/mcr/whOivL.gif, role: rhythm guitar, killjoy: Fun Ghoul, solo: "frnkiero andthe cellabration, the Patience, the Future Violents, L.S. Dunes", say: "my first crush!", first: true }
+  - { name: Gerard Way, gif: /assets/imgs/mcr/gerard-way.gif, role: vocals, killjoy: Party Poison, solo: "Hesitant Alien, and he wrote The Umbrella Academy comics" }
   - { name: Ray Toro, role: lead guitar, killjoy: Jet Star, solo: Remember the Laughter }
-  - { name: Mikey Way, role: bass, killjoy: Kobra Kid, solo: Electric Century }
+  - { name: Mikey Way, gif: /assets/imgs/mcr/mrr18rx9nwyg1.jpeg, role: bass, killjoy: Kobra Kid, solo: Electric Century }
 songs: [Welcome to the Black Parade, Helena, "I Don't Love You"]
 ---
 <section class="bx mcr-top">
@@ -53,6 +53,7 @@ songs: [Welcome to the Black Parade, Helena, "I Don't Love You"]
         <h3>How I found them</h3>
         <p>Funnily enough, by loving The Smiths. I'd been listening to them for basically my entire life when I (think) I stumbled on an article that mentioned MCR as a similar band. I'm fairly sure it was before Danger Days came out. It's a bit hazy as the years have gone by, but I remember being drawn to their sound and aesthetic straight away.</p>
         <h3>The full blown emo years</h3>
+        <img src="/assets/imgs/mcr/dab414220dd1a8e9074181f88aaebb1b.gif" alt="The band strutting down a school corridor" width="500" height="223" loading="lazy">
         <p>Black eyeliner, dyed hair and a penchant for dramatic flair. I even took up smoking because I wanted to look like Frank Iero. lol.</p>
         <p>Each album felt like a new chapter in my life, and they were the soundtrack to my whole adolescence.</p>
         <h3>The day they broke up</h3>
@@ -76,6 +77,7 @@ songs: [Welcome to the Black Parade, Helena, "I Don't Love You"]
         <h3>{{ era.name }}</h3>
         <p>{{ era.say }}</p>
       </div>
+      {% if era.gif %}<img class="era-gif" src="{{ era.gif }}" alt="" loading="lazy">{% endif %}
       {% if era.key == "parade" %}<img class="march" src="/assets/imgs/graphics/pepemcr.gif" alt="" width="105" height="140" loading="lazy">{% endif %}
     </article>
     {% endfor %}
@@ -87,6 +89,7 @@ songs: [Welcome to the Black Parade, Helena, "I Don't Love You"]
   <ul class="band">
     {% for person in band %}
     <li{% if person.first %} class="first"{% endif %}>
+      {% if person.gif %}<img src="{{ person.gif }}" alt="" loading="lazy">{% endif %}
       <h3>{% if person.first %}♥ {% endif %}{{ person.name }}</h3>
       {% if person.say %}<p class="lit"><b>{{ person.say }}</b></p>{% endif %}
       <table class="about-table">
@@ -101,13 +104,16 @@ songs: [Welcome to the Black Parade, Helena, "I Don't Love You"]
 
 <section class="bx">
   <h2 class="hd"><a class="more" href="/cds/">all my CDs</a>My MCR shelf</h2>
-  <div class="in"><ul class="shelf square">
+  <div class="in"><p class="center"><img class="murder" src="/assets/imgs/mcr/tumblr_mte3xuP5zd1sum4hfo1_500.gif" alt="Life on the Murder Scene" width="500" height="300" loading="lazy"></p><ul class="shelf square">
     {% for cd in releases %}{% if cd.artist == "My Chemical Romance" or "Iero" in cd.artist or cd.artist == "Gerard Way" %}
     <li><div class="card"><img src="{{ cd.image }}" alt="" width="150" height="150" loading="lazy"><b>{{ cd.title }}</b><span>{{ cd.artist }}{% if cd.year != "N/A" %}, {{ cd.year }}{% endif %}</span></div></li>
     {% endif %}{% endfor %}
   </ul></div>
 </section>
 
-{% set used = [] %}{% set scraps = scrapbooks.mcr %}{% set scrapTitle = "Scrapbook" %}{% include "partials/scrapbook.njk" %}
+{% set used = ["/assets/imgs/mcr/dab414220dd1a8e9074181f88aaebb1b.gif", "/assets/imgs/mcr/tumblr_mte3xuP5zd1sum4hfo1_500.gif"] %}
+{% for era in eras %}{% if era.gif %}{% set used = (used.push(era.gif), used) %}{% endif %}{% endfor %}
+{% for person in band %}{% if person.gif %}{% set used = (used.push(person.gif), used) %}{% endif %}{% endfor %}
+{% set scraps = scrapbooks.mcr %}{% set scrapTitle = "Emo hall of fame" %}{% include "partials/scrapbook.njk" %}
 <section class="bx in center"><p><a href="/shrines/">&laquo; back to the shrine room</a></p></section>
 <script src="/assets/js/shrines/mcr.js" defer></script>
