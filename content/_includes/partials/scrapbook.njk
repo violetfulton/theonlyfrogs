@@ -1,0 +1,7 @@
+{# shows everything in the shrine's gif folder, apart from ones already used on the page #}
+{% if scraps.length > (used | length) %}
+<section class="bx">
+  <h2 class="hd">{{ scrapTitle }}</h2>
+  <div class="in scrapbook">{% for src in scraps %}{% if src not in used %}<img src="{{ src }}" alt="" loading="lazy">{% endif %}{% endfor %}</div>
+</section>
+{% endif %}

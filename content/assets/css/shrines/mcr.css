@@ -1,0 +1,68 @@
+/* My Chemical Romance: the pond boxes, in mourning */
+@font-face { font-family: "Leander"; src: url("/assets/fonts/Leander.ttf") format("truetype"); font-display: swap; }
+:root { --box: #0c0a0b; --text: #f2ecec; --pink: #b5132a; --pink-soft: #e8b9bf; --link: #ff8593; --green: #d9d2cb; --green-lit: #ff6476; }
+body { background: #171214 repeating-linear-gradient(90deg, #171214 0 38px, #1f1719 38px 76px); }
+.hd { color: #fff; }
+.hd .more { color: #fff; }
+.btn { color: #fff; }
+.logo, .logo:hover { color: #f2ecec; text-shadow: 3px 3px 0 #b5132a; }
+.about-table th { background: #3a0f17; color: #ffc2c9; }
+.about-table td { background: #1c1517; }
+
+.mcr-top { text-align: center; background: #000; }
+.mcr-top h1 { margin: 0; padding: 12px 12px 0; }
+.mcr-top img { display: block; height: auto; margin: 0 auto; }
+.mcr-top > img { width: 640px; }
+
+.record { position: relative; width: 170px; height: 170px; margin: 4px auto 14px; transform: translateX(28px); }
+.record img { position: absolute; top: 0; left: 0; }
+.record-disc { transform: translateX(-60px) rotate(0); }
+.record-sleeve { border: 1px solid #5b4348; }
+.playing .record-disc { animation: record 4s linear infinite; }
+@keyframes record { from { transform: translateX(-60px) rotate(0); } to { transform: translateX(-60px) rotate(-1turn); } }
+.controls { display: flex; justify-content: center; gap: 6px; }
+.ticket .in { background: #e9e1d4; color: #2a1c1e; border-top: 3px dashed #0c0a0b; }
+.stamp { display: inline-block; margin-top: 4px; padding: 1px 8px; font-weight: bold; color: #a01024; border: 2px solid #a01024; transform: rotate(-3deg); }
+.story p { max-width: 68ch; }
+
+/* one look for each era */
+.eras { display: grid; gap: 4px; padding: 4px; }
+.era { display: flex; gap: 16px; align-items: center; min-width: 0; padding: 16px; }
+.era > div { flex: 1; min-width: 0; }
+.era .cover { flex: none; width: 130px; height: 130px; object-fit: cover; }
+.era h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.25; }
+.era p { margin: 0; }
+.era .era-year { margin-bottom: 4px; font-weight: bold; }
+.bullets { color: #2b2118; background: #c9b795 repeating-linear-gradient(0deg, rgba(60, 40, 20, .09) 0 1px, transparent 1px 4px); }
+.bullets h3 { font-family: "Courier New", monospace; }
+.bullets .cover { filter: sepia(.45); border: 6px solid #f1e8d4; }
+.revenge { color: #fff; background: radial-gradient(circle at 90% 24%, #c4142d 0 20px, transparent 21px), radial-gradient(circle at 95% 60%, #c4142d 0 9px, transparent 10px), radial-gradient(circle at 85% 74%, #c4142d 0 5px, transparent 6px), linear-gradient(100deg, #0a0607 72%, #6e0918 72.2%); }
+.revenge h3 { font-family: "Leander", Georgia, serif; font-size: 28px; font-weight: normal; }
+.revenge .era-year span { padding: 1px 8px; color: #fff; background: #b5132a; }
+.revenge .cover { border: 3px solid #b5132a; }
+.parade { color: #f3f1ec; background: repeating-linear-gradient(90deg, #26262a 0 22px, #18181b 22px 44px); border-block: 5px double #cfcac0; }
+.parade h3 { font-family: Georgia, "Times New Roman", serif; font-size: 26px; letter-spacing: 1px; }
+.parade .cover { border: 3px double #cfcac0; }
+.march { flex: none; }
+.danger { color: #12141a; background: linear-gradient(115deg, #ffe02e 70%, #ff3d2e 70.2% 79%, #12b5b0 79.2%); }
+.danger > div { flex: 0 1 380px; }
+.danger h3 { font-family: Impact, "Arial Narrow Bold", sans-serif; font-weight: normal; font-size: 24px; }
+.danger .cover { border: 4px solid #12141a; transform: rotate(-3deg); }
+
+.band { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 8px; margin: 0; padding: 10px; list-style: none; }
+.band li { padding: 10px; background: #1c1517; border: 1px solid #5b2a33; }
+.band .first { border: 2px solid var(--green-lit); }
+.band h3 { margin: 0 0 6px; font: normal 24px "Leander", Georgia, serif; }
+.band .about-table th { width: 62px; }
+.scrapbook { columns: 3; column-gap: 8px; }
+.scrapbook img { display: block; width: 100%; margin-bottom: 8px; break-inside: avoid; }
+
+@media (max-width: 560px) {
+  .scrapbook { columns: 2; }
+  .era { flex-wrap: wrap; }
+  .era > div { flex-basis: 170px; }
+  .era .cover { width: 96px; height: 96px; }
+  .march { margin: 0 auto; }
+  .danger { background: linear-gradient(170deg, #ffe02e 78%, #ff3d2e 78.3% 86%, #12b5b0 86.3%); padding-bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .playing .record-disc { animation: none; } }
