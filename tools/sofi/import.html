@@ -9,6 +9,18 @@
 </head>
 <body><main>
 <header><span class="eyebrow">theonlyfrogs / collection desk</span><h1>🐸 Your Sofi binder</h1><p>Upload your collection export or paste cards, review the details, then save.</p></header>
+<section class="panel" aria-labelledby="add-heading"><h2 id="add-heading">✿ Add a new card</h2>
+<p class="hint">The quick way for one or two new pulls. Special ones also show up under "Fresh pulls" on the site. For a big batch, import your CSV below instead.</p>
+<form id="add-form">
+<div class="row"><label>Card code<input name="code" required maxlength="32" autocomplete="off" placeholder="e.g. adam"></label><label>Generation<input name="gen" type="number" min="1" step="1" placeholder="e.g. 7"></label></div>
+<div class="row"><label>Character<input name="character" required autocomplete="off"></label><label>Series<input name="series" required autocomplete="off" list="add-series"></label></div><datalist id="add-series"></datalist>
+<div class="row"><label>What kind of card?<select name="tag"><option value="">Just a normal card</option><option value="showoff">★ Show-off</option><option value="frog">🐸 Frog</option><option value="acfroggy">🍄 Animal Crossing frog</option><option value="ev3d">3D event card</option></select></label><label>Type<select name="type"><option value="2D">2D</option><option value="3D">3D</option><option value="GIF">GIF</option></select></label></div>
+<p class="hint">Gen 10 and under goes in the showcase by itself.</p>
+<label>Picture (choose a file, or copy the picture and paste it anywhere in this box)<input id="add-image" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.avif"></label>
+<img id="add-look" alt="" hidden style="max-width:150px;border-radius:8px;margin:10px 0">
+<label class="check"><input name="favourite" type="checkbox"> Favourite ♡</label>
+<p class="actions"><button type="submit">Add this card</button></p><p id="add-status" role="status"></p>
+</form></section>
 <section class="panel" aria-labelledby="paste-heading"><h2 id="paste-heading">1. Import your collection</h2>
 <label for="csv-file">Sofi collection CSV export</label><input id="csv-file" type="file" accept=".csv,text/csv">
 <p class="hint">Import a whole export in one batch, including names, full series, generations, elements and tags. Saved notes, favourites and artwork stay attached by card code. Cards missing from the file are kept.</p>
@@ -150,5 +162,19 @@ $('#preview').onclick=()=>action(async()=>{const data=await request('/api/previe
  pageNumber=1;render();status(`${data.matched} pasted rows read; ${cards.length} cards in your binder. Nothing saved yet.${data.warnings.length?'\n'+data.warnings.join('\n'):''}`);});
 const fileBase64=f=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error(`Could not read ${f.name}.`));reader.readAsDataURL(f);});
 $('#save').onclick=()=>action(async()=>{status('Saving your cards and artwork…');const images=[];for(const f of selected){if(f.size>10_000_000)throw new Error(`${f.name}: maximum 10 MB per image.`);images.push({name:f.name,base64:await fileBase64(f)});}const data=await request('/api/save',{cards,images,removedCodes:[...removedCodes]});cards=data.cards;removedCodes.clear();selected=[];$('#images').value='';render();status(data.message);});
-action(load);
+// ---- add one card ----
+let addPicture=null;
+function setPicture(file){addPicture=file;const look=$('#add-look');if(look.src)URL.revokeObjectURL(look.src);look.hidden=!file;if(file)look.src=URL.createObjectURL(file);else look.removeAttribute('src');}
+$('#add-image').onchange=()=>setPicture($('#add-image').files[0]||null);
+$('#add-form').addEventListener('paste',e=>{const file=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(!file)return;e.preventDefault();$('#add-image').value='';setPicture(file);});
+$('#add-form').onsubmit=e=>{e.preventDefault();const form=e.target,say=(text,bad)=>{$('#add-status').className='status'+(bad?' error':'');$('#add-status').textContent=text;};action(async()=>{try{
+ const f=new FormData(form),tag=f.get('tag'),code=f.get('code').trim().toLowerCase();
+ const card={code,character:f.get('character').trim(),series:f.get('series').trim(),gen:f.get('gen')?Number(f.get('gen')):null,type:tag==='ev3d'?'3D':f.get('type'),isEvent:tag==='ev3d',tags:tag?[tag]:[],favourite:f.has('favourite')};
+ let image=null;if(addPicture){if(addPicture.size>10_000_000)throw new Error('That picture is over 10 MB.');const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','image/avif':'avif'}[addPicture.type];if(!ext)throw new Error('Use a PNG, JPG, WebP, GIF or AVIF picture.');image={name:`${code}.${ext}`,base64:await fileBase64(addPicture)};}
+ const data=await request('/api/add',{card,image});
+ cards=[...cards,data.card].sort((a,b)=>a.character.localeCompare(b.character)||a.code.localeCompare(b.code));
+ const keep=f.get('series');form.reset();form.elements.series.value=keep;setPicture(null);fillSeries();say('✓ '+data.message);form.elements.code.focus();
+}catch(error){say(error.message,true);}});};
+function fillSeries(){$('#add-series').innerHTML=[...new Set(cards.map(c=>c.series).filter(Boolean))].sort((a,b)=>a.localeCompare(b)).map(s=>`<option value="${escapeHTML(s)}">`).join('');}
+action(async()=>{await load();fillSeries();});
 </script></body></html>

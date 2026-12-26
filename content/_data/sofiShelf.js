@@ -1,0 +1,49 @@
+import fs from "node:fs";
+
+// Which cards go where on /sofi/. A card lands in the first group that matches.
+const leaveOut = ["fsft", "burn"]; // these tags never show up on the page
+const groups = [
+  { key: "show", title: "The show-offs", about: "my favourites, and the ones I love showing people.", match: (card, has) => card.favourite || has("showoff") },
+  { key: "frogs", title: "The frog pond", about: "every frog is a good frog.", match: (card, has) => has("frog", "acfroggy") },
+  { key: "low", title: "Low gens", about: "gen 10 and under.", match: (card, has) => has("g10") || (card.gen && card.gen <= 10) },
+  { key: "three", title: "3D event cards", about: "", match: (card, has) => has("ev3d") },
+];
+const FRESH = 12; // how many new arrivals to show
+
+const plain = (text) => text.replace(/^(the|a|an) /i, "");
+const byName = (a, b) => plain(a).localeCompare(plain(b));
+
+export default function () {
+  const read = (name) => JSON.parse(fs.readFileSync(`content/_data/${name}.json`, "utf8"));
+  const events = new Map(read("sofiEvents").map((event) => [event.id, `${event.name} ${event.year}`]));
+  const cards = read("sofiCards").filter((card) => !card.tags.some((tag) => leaveOut.includes(tag)));
+
+  const shelves = groups.map((group) => ({ ...group, cards: [] }));
+  const special = [];
+  const series = new Map();
+  for (const card of cards) {
+    const shelf = shelves.find((group) => group.match(card, (...tags) => tags.some((tag) => card.tags.includes(tag))));
+    if (shelf) {
+      const eventName = card.event ? events.get(card.event) || card.event : card.isEvent ? "yes" : "";
+      const shown = {
+        ...card,
+        glow: /^#[a-f\d]{6}$/i.test(card.glow) ? card.glow : "",
+        facts: [["Gen", card.gen ? String(card.gen) : ""], ["Code", card.code], ["Type", card.type], ["Element", card.element], ["Event", eventName], ["Frame", card.frame]],
+      };
+      shelf.cards.push(shown);
+      special.push(shown);
+    }
+    const name = card.series || "No series";
+    if (!series.has(name)) series.set(name, []);
+    series.get(name).push([card.character, card.gen || 0, card.code, shelf ? 1 : 0]);
+  }
+  // cards with pictures first, then the lowest gens
+  for (const shelf of shelves) shelf.cards.sort((a, b) => Boolean(b.image) - Boolean(a.image) || (a.gen || 1e9) - (b.gen || 1e9));
+
+  return {
+    shelves: shelves.filter((shelf) => shelf.cards.length),
+    fresh: special.filter((card) => card.added).sort((a, b) => b.added.localeCompare(a.added)).slice(0, FRESH),
+    list: [...series].sort(([a], [b]) => byName(a, b)).map(([name, owned]) => [name, owned.sort((a, b) => byName(a[0], b[0]) || a[1] - b[1])]),
+    total: cards.length,
+  };
+}

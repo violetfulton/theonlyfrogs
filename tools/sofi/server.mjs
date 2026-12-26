@@ -3,7 +3,8 @@ import { randomBytes } from 'node:crypto';
 import { readFile, writeFile, mkdir, rename, copyFile, readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { parseCollection, parseCodeList, applyTag, linkHostedImages, mergeCards, matchImages, validateCard, imageExtensions, codeKey } from './cards.mjs';
+import { execFile } from 'node:child_process';
+import { parseCollection, parseCodeList, applyTag, linkHostedImages, mergeCards, matchImages, validateCard, imageExtensions, codeKey, today } from './cards.mjs';
 import { matchFrogPond, readFrogPond } from './frog-pond.mjs';
 import { parseSofiCSV, mergeSofiCSV } from './csv.mjs';
 import { labelEvent } from './events.mjs';
@@ -88,6 +89,29 @@ function savedCardsWithoutRetired(cards, requested) {
   return cards.filter(card => !retired.has(card.code));
 }
 
+async function saveCards(cards, images) {
+  if (new Set(images.map(i => i.code)).size !== images.length) throw new Error('Select one image per card code in each save.');
+  await mkdir(imageDir, { recursive: true });
+  await mkdir(path.dirname(dataFile), { recursive: true });
+  const backup = path.join(here, 'backups', new Date().toISOString().replaceAll(':', '-'));
+  await mkdir(backup, { recursive: true });
+  try { await copyFile(dataFile, path.join(backup, 'sofiCards.json')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  for (const image of images) {
+    const destination = path.join(imageDir, image.name);
+    try { await copyFile(destination, path.join(backup, image.name)); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    const temporary = `${destination}.tmp-${token}`;
+    await writeFile(temporary, image.buffer);
+    await rename(temporary, destination);
+    cards = cards.map(c => c.code === image.code ? { ...c, image: `/assets/imgs/sofi/${image.name}` } : c);
+  }
+  cards = await matchImages(cards, imageDir);
+  const temporary = `${dataFile}.tmp-${token}`;
+  await writeFile(temporary, `${JSON.stringify(cards, null, 2)}\n`);
+  await rename(temporary, dataFile);
+  try { await pruneOldSofiBackups(); } catch (error) { console.warn(`Could not prune Sofi backups: ${error.message}`); }
+  return cards;
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     if (req.headers.host !== `127.0.0.1:${port}`) return send(res, 403, { error: 'Open the exact local URL printed in the terminal.' });
@@ -102,7 +126,7 @@ const server = http.createServer(async (req, res) => {
       if (!/^[a-z\d]+\.(png|jpe?g|webp|gif|avif)$/i.test(name)) return send(res, 404, { error: 'Image not found.' });
       return send(res, 200, await readFile(path.join(imageDir, name)), mime[path.extname(name).toLowerCase()]);
     }
-    if (req.method !== 'POST' || !['/api/preview', '/api/csv-preview', '/api/code-trade', '/api/clear-artwork', '/api/tags', '/api/events', '/api/images', '/api/pond-folders', '/api/pond-images', '/api/pond-export', '/api/save'].includes(url.pathname)) return send(res, 404, { error: 'Not found.' });
+    if (req.method !== 'POST' || !['/api/preview', '/api/csv-preview', '/api/code-trade', '/api/clear-artwork', '/api/tags', '/api/events', '/api/images', '/api/pond-folders', '/api/pond-images', '/api/pond-export', '/api/add', '/api/save'].includes(url.pathname)) return send(res, 404, { error: 'Not found.' });
     if (req.headers.origin !== origin || req.headers['x-sofi-token'] !== token || !req.headers['content-type']?.startsWith('application/json')) return send(res, 403, { error: 'Use the local import screen to save.' });
     const input = await body(req);
     if (url.pathname === '/api/code-trade') {
@@ -148,33 +172,26 @@ const server = http.createServer(async (req, res) => {
     if (saving) return send(res, 409, { error: 'A save is in progress. Try again after it finishes.' });
     saving = true;
     try {
+      if (url.pathname === '/api/add') {
+        const saved = await readCards();
+        const card = validateCard({ sourceIcon: '', type: null, isEvent: null, ...input.card });
+        if (!card.series.trim()) throw new Error('Which series is it from?');
+        if (saved.some(c => c.code === card.code)) throw new Error(`You already have ${card.code}. Find it under "Review your cards" to change it.`);
+        card.added = today();
+        const cards = await saveCards(mergeCards(saved, [card], { reviewed: true }), input.image ? [imagePayload(input.image, new Set([card.code]))] : []);
+        return send(res, 200, { card: cards.find(c => c.code === card.code), message: `${card.character} is in! Add another, or push to put it on the site.` });
+      }
       if (!Array.isArray(input.cards) || !Array.isArray(input.images)) throw new Error('Invalid save.');
       const reviewed = input.cards.map(validateCard);
       let cards = mergeCards(savedCardsWithoutRetired(await readCards(), input.removedCodes), reviewed, { reviewed: true });
-      const codes = new Set(cards.map(c => c.code));
-      const images = input.images.map(i => imagePayload(i, codes));
-      if (new Set(images.map(i => i.code)).size !== images.length) throw new Error('Select one image per card code in each save.');
-      await mkdir(imageDir, { recursive: true });
-      await mkdir(path.dirname(dataFile), { recursive: true });
-      const backup = path.join(here, 'backups', new Date().toISOString().replaceAll(':', '-'));
-      await mkdir(backup, { recursive: true });
-      try { await copyFile(dataFile, path.join(backup, 'sofiCards.json')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
-      for (const image of images) {
-        const destination = path.join(imageDir, image.name);
-        try { await copyFile(destination, path.join(backup, image.name)); } catch (e) { if (e.code !== 'ENOENT') throw e; }
-        const temporary = `${destination}.tmp-${token}`;
-        await writeFile(temporary, image.buffer);
-        await rename(temporary, destination);
-        cards = cards.map(c => c.code === image.code ? { ...c, image: `/assets/imgs/sofi/${image.name}` } : c);
-      }
-      cards = await matchImages(cards, imageDir);
-      const temporary = `${dataFile}.tmp-${token}`;
-      await writeFile(temporary, `${JSON.stringify(cards, null, 2)}\n`);
-      await rename(temporary, dataFile);
-      try { await pruneOldSofiBackups(); } catch (error) { console.warn(`Could not prune Sofi backups: ${error.message}`); }
-      return send(res, 200, { cards, imagesSaved: images.length, message: `Saved ${cards.length} cards and ${images.length} images. Rebuild the website to publish them.` });
+      const images = input.images.map(i => imagePayload(i, new Set(cards.map(c => c.code))));
+      cards = await saveCards(cards, images);
+      return send(res, 200, { cards, imagesSaved: images.length, message: `Saved ${cards.length} cards and ${images.length} images. Commit and push to put them on the site.` });
     } finally { saving = false; }
   } catch (e) { send(res, e.code === 'ENOENT' ? 404 : 400, { error: e.message }); }
 });
-server.listen(port, '127.0.0.1', () => console.log(`🐸 Sofi importer: ${origin}\nPaste collection text, review cards, attach images and save.\nPress Ctrl+C when finished. The site still needs its usual build/deploy.`));
+server.listen(port, '127.0.0.1', () => {
+  console.log(`🐸 Sofi binder: ${origin}\nAdd cards, save, then press Ctrl+C when finished.\nTo put them on the site: git add content && git commit -m "Add Sofi cards" && git push`);
+  if (process.platform === 'darwin' && !process.env.SOFI_NO_OPEN) execFile('open', [origin], () => {});
+});
 server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Port ${port} is busy. Stop the other importer, or set SOFI_IMPORT_PORT to another port.` : e.message); process.exitCode = 1; });

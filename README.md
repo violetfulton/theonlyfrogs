@@ -26,7 +26,7 @@ It changes constantly because that is half the fun.
 | [Pokémon](https://theonlyfrogs.com/shrines/pokemon/) | PC boxes, shiny Pokédex, favourites, adventures, and my collection |
 | [Animal Crossing](https://theonlyfrogs.com/shrines/animalcrossing/) | City Folk, New Leaf, and New Horizons |
 | [Final Fantasy XIV](https://lalafell.co.uk) | Aggro's achievements, wardrobe, trophy house, collections, and fishing |
-| [Sofi](https://theonlyfrogs.com/sofi/) | My searchable card cabinet |
+| [Sofi](https://theonlyfrogs.com/sofi/) | My special Sofi cards, and a list of the rest |
 | [CDs](https://theonlyfrogs.com/cds/) | My Discogs collection |
 | [Physical media](https://theonlyfrogs.com/dvds/) | Films, box sets, and seasons on my shelf |
 
@@ -75,9 +75,9 @@ To try them locally: copy `.dev.vars.example` to `.dev.vars`, then `npm run prev
 
 ## 🃏 Sofi card cabinet
 
-My Sofi collection lives at `/sofi/`, with character, series, and code search, collection tags, event filters, sorting, and paginated browsing.
+My Sofi collection lives at `/sofi/`, with my special cards on show and a searchable list of everything else. The groups are set in `content/_data/sofiShelf.js`.
 
-The page starts with a small HTML preview and loads the full collection from `/sofi/cards.json`. It renders a page of cards at a time so the browser doesn't have to hold the entire cabinet open at once.
+To add new cards, run `npm run sofi`. It opens a page on my own computer where I can add one card at a time or import a whole Sofi CSV. Then commit and push.
 
 Card data lives in `content/_data/sofiCards.json`; local import and collection tools live in `tools/sofi/`.
 

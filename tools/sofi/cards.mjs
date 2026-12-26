@@ -142,8 +142,12 @@ export function validateCard(value) {
   return { code, character: value.character.trim(), series: value.series ?? '', gen: value.gen, type: value.type, isEvent: value.isEvent,
     element: value.element ?? '', sourceIcon: value.sourceIcon ?? '', seriesNeedsReview: truncated(value.series ?? ''),
     event: value.event ?? '', frame: value.frame ?? '', glow: value.glow ?? '', note: value.note ?? '', image: value.image ?? '',
-    tags: [...new Set(value.tags ?? [])], favourite: value.favourite ?? false, ...(value.imageAutoMatch === false ? { imageAutoMatch: false } : {}) };
+    tags: [...new Set(value.tags ?? [])], favourite: value.favourite ?? false, ...(/^\d{4}-\d{2}-\d{2}$/.test(value.added ?? '') ? { added: value.added } : {}),
+    ...(value.imageAutoMatch === false ? { imageAutoMatch: false } : {}) };
 }
+
+// Local date, not UTC, so late-night pulls get the right day.
+export const today = () => new Date().toLocaleDateString('en-CA');
 
 export function mergeCards(existing, incoming, { reviewed = false } = {}) {
   const map = new Map(existing.map(c => [codeKey(c.code), validateCard(c)]));
@@ -151,6 +155,8 @@ export function mergeCards(existing, incoming, { reviewed = false } = {}) {
     const code = codeKey(fresh.code);
     const old = map.get(code);
     let combined = { ...old, ...fresh, code };
+    // The day a new card first turns up, for "Fresh pulls" on the website.
+    if (!old && !reviewed) combined.added = today();
     if (old && !reviewed) {
       // A later collection paste does not erase corrected/curated details.
       if (fresh.gen === null || fresh.gen === undefined) combined.gen = old.gen;

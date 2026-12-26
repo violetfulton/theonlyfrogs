@@ -1,46 +1,70 @@
 ---
-layout: sofiBase.njk
-title: Sofi Card Cabinet
+title: Sofi Cards
+layout: layouts/pondBase.njk
+customcss: /assets/css/sofi.css
 permalink: /sofi/
 ---
-<section id="binder" class="binder" aria-labelledby="page-title">
-  <div class="binder-top"><h1 id="page-title">Sofi cards <span aria-hidden="true">♡</span></h1><button id="draw-card" class="pill" type="button" hidden>✦ draw a card</button></div>
-  <div class="controls" id="sofi-controls" hidden>
-    <div id="tag-tabs" class="tabs tag-tabs" role="group" aria-label="Filter by collection tag" data-hidden-tags="{{ sofiTags.hidden | dump | escape }}">
-      <button class="tab active" type="button" data-tag="" aria-pressed="true">All cards</button>
-      {% for tag in sofiTags.tags %}<button class="tab" type="button" data-tag="{{ tag.name | escape }}" data-icon="{{ tag.icon | escape }}" aria-pressed="false">{{ tag.icon | escape }} {{ tag.name | escape }}</button>{% endfor %}
-    </div>
-    <div class="filter-row">
-      <label class="search-label"><span class="sr-only">Search cards</span><input id="card-search" type="search" placeholder="Search character, series or code…"></label>
-      <label><span class="sr-only">Cards per page</span><select id="page-size"><option value="15">15 per page</option><option value="30" selected>30 per page</option><option value="60">60 per page</option></select></label>
-      <label><span class="sr-only">Sort cards</span><select id="card-sort"><option value="name">A → Z</option><option value="gen">Lowest gen first</option></select></label>
-    </div>
-    <details class="extra-filters"><summary>More filters</summary><div class="filter-row">
-      <label><span class="sr-only">Series</span><select id="series-filter"><option value="">Every series</option></select></label>
-      <label><span class="sr-only">Card type</span><select id="type-filter"><option value="">Every type</option><option>2D</option><option>3D</option><option>GIF</option><option value="unknown">Unspecified</option></select></label>
-      <label><span class="sr-only">Specific event</span><select id="event-filter" data-catalogue="{{ sofiEvents | dump | escape }}"><option value="">Any event</option><option value="unlabelled">Event name unknown</option></select></label>
-      <label><span class="sr-only">Card selection</span><select id="selection-filter"><option value="all">Every card</option><option value="favourites">Favourites</option><option value="low">Gen 1–10</option><option value="event">Event cards</option></select></label>
-    </div></details>
+{% macro pocket(card) %}
+<li><button type="button" data-card data-name="{{ card.character }}" data-series="{{ card.series }}" data-code="{{ card.code }}" data-note="{{ card.note }}" data-heart="{{ 'yes' if card.favourite }}" data-facts="{{ card.facts | dump }}"{% if card.glow %} style="--glow: {{ card.glow }}"{% endif %}>
+  {% if card.image %}<img src="{{ card.image }}" alt="" width="442" height="643" loading="lazy">{% else %}<span class="blank"><img class="px" src="/assets/imgs/pond/frog-mascot.gif" alt="" width="66" height="65" loading="lazy"><em>picture coming soon</em></span>{% endif %}
+  <b>{{ card.character }}{% if card.favourite %} <i>♥</i>{% endif %}</b>
+  <small>{{ card.series }}</small>
+  {% if card.gen %}<small class="gen">gen {{ card.gen }}</small>{% endif %}
+</button></li>
+{% endmacro %}
+
+<section class="bx">
+  <h1 class="hd">Froggy's Sofi Cards</h1>
+  <div class="in stars center">
+    <p>my collection from <a href="https://sofi.gg/" target="_blank" rel="noopener noreferrer">Sofi</a>, the Discord card game.</p>
+    <p><b class="lit">{{ sofiShelf.total.toLocaleString("en-GB") }}</b> cards from <b class="lit">{{ sofiShelf.list.length.toLocaleString("en-GB") }}</b> series. the special ones are on show, and <a href="#everything">everything else is in the list</a>.</p>
+    <p><button type="button" class="btn" data-draw hidden>✦ draw a card ✦</button></p>
   </div>
-  <p id="visible-count" class="result-count" aria-live="polite">{{ sofiCards | length }} little treasures</p>
-  {# Render a SMALL HTML preview only. The full inventory loads from /sofi/cards.json. #}
-  <div class="card-grid" id="card-grid" data-cards-url="/sofi/cards.json">
-    {% for card in sofiCards %}
-    {% if loop.index0 < 30 %}
-    <article class="sofi-card" data-code="{{ card.code | escape }}">
-      <div class="pocket"><div class="pocket-badges">{% if card.type %}<span>{{ card.type | escape }}</span>{% endif %}{% if card.favourite %}<span class="heart-badge" aria-label="Favourite">♡</span>{% endif %}</div>
-        {% if card.image %}<img class="card-art" data-src="{{ card.image | escape }}" alt="{{ card.character | escape }} Sofi card" loading="lazy" decoding="async" hidden>{% endif %}
-        <div class="card-placeholder"><span class="placeholder-flower" aria-hidden="true">✿</span><span class="placeholder-name">{{ card.character | escape }}</span><span class="placeholder-code">{{ card.code | escape }}</span><span class="placeholder-bottom" aria-hidden="true">♡</span></div>
-      </div>
-      <div class="card-caption"><p class="card-series">{{ card.series | escape }}</p><h3>{{ card.character | escape }}</h3><div class="card-meta"><span class="gen-badge">{% if card.gen %}gen {{ card.gen | escape }}{% else %}gen ?{% endif %}</span><code>{{ card.code | escape }}</code></div><button class="card-open" type="button" data-open="{{ card.code | escape }}" hidden aria-label="View {{ card.character | escape }}, card {{ card.code | escape }}">open pocket <span aria-hidden="true">↗</span></button></div>
-    </article>
-    {% endif %}
-    {% endfor %}
-  </div>
-  <noscript><p class="empty-state">Showing the first 30 cards. Enable JavaScript to browse and search the whole binder ♡</p></noscript>
-  <p id="sofi-load-error" class="empty-state" role="status" hidden>The rest of the binder couldn't load. Please refresh to try again ♡</p>
-  <nav id="gallery-pages" class="gallery-pages" aria-label="Collection pages" hidden><button id="gallery-prev" class="pill" type="button">← Previous</button><span id="gallery-page" class="result-count"></span><button id="gallery-next" class="pill" type="button">Next →</button></nav>
-  <p id="no-results" class="empty-state" hidden>No cards in this pocket. Try another filter ♡</p>
-  {% if not sofiCards | length %}<p class="empty-state">A new binder, ready for little treasures ♡</p>{% endif %}
 </section>
-<dialog id="card-dialog" aria-labelledby="dialog-name"><button class="dialog-close" type="button" aria-label="Close card">×</button><div class="dialog-layout"><div id="dialog-art" class="dialog-art"></div><div class="dialog-copy"><span class="eyebrow">a treasure from my binder</span><h2 id="dialog-name"></h2><p id="dialog-series"></p><dl id="dialog-facts"></dl><p id="dialog-note" class="personal-note" hidden></p><button id="copy-command" class="pill" type="button">copy sv command</button><p id="copy-status" class="copy-status" role="status"></p></div></div></dialog>
+
+{% if sofiShelf.fresh.length %}
+<section class="bx gr">
+  <h2 class="hd">★ Fresh pulls ★</h2>
+  <div class="in"><ul class="cards-out">{% for card in sofiShelf.fresh %}{{ pocket(card) }}{% endfor %}</ul></div>
+</section>
+{% endif %}
+
+{% for shelf in sofiShelf.shelves %}
+<section class="bx{% if loop.index0 % 2 %} gr{% endif %}" id="{{ shelf.key }}">
+  <h2 class="hd">{{ shelf.title }} ({{ shelf.cards.length }})</h2>
+  <div class="in">
+    {% if shelf.about %}<p>{{ shelf.about }}</p>{% endif %}
+    <ul class="cards-out">{% for card in shelf.cards %}{{ pocket(card) }}{% endfor %}</ul>
+  </div>
+</section>
+{% endfor %}
+
+<section class="bx gr" id="everything" data-everything>
+  <h2 class="hd">Everything I own</h2>
+  <div class="in">
+    <form role="search" data-tools hidden>
+      <label for="sofi-find">Have I got...</label>
+      <input id="sofi-find" type="search" placeholder="character, series or code…" autocomplete="off">
+      <div class="letters" role="group" aria-label="Series starting with"></div>
+    </form>
+    <p role="status" data-found>opening the big box of cards...</p>
+    <div data-list></div>
+    <noscript><p>the full list needs JavaScript, sorry!</p></noscript>
+  </div>
+</section>
+
+<dialog class="bx case sofi-case" data-case-box aria-labelledby="case-name">
+  <h2 class="hd">✿ Card pocket <button type="button" data-close aria-label="Put it back">✕</button></h2>
+  <div class="in stars">
+    <div data-slot="art"></div>
+    <div>
+      <h3 id="case-name" data-slot="name"></h3>
+      <p data-slot="series"></p>
+      <table class="about-table" data-slot="facts"></table>
+      <p data-slot="note"></p>
+      <p><button type="button" class="btn" data-copy>copy sv command</button> <span role="status" data-copied></span></p>
+      <p><button type="button" class="btn" data-step="-1">◀◀ back</button> <button type="button" class="btn" data-step="1">next ▶▶</button></p>
+    </div>
+  </div>
+</dialog>
+<script src="/assets/js/sofi.js" defer></script>
