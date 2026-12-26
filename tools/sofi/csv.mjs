@@ -35,7 +35,7 @@ function records(source) {
 const missing = value => !value || value.toLowerCase() === 'n/a';
 const elementNames = new Map(['earth', 'fire', 'ice', 'light', 'metal', 'void', 'wind', 'wood'].map(name => [name, name[0].toUpperCase() + name.slice(1)]));
 // Violet's collection groups identify the event format in this export.
-const eventFormats = new Map([['event', '2D'], ['eventkeep', '2D'], ['ev3d', '3D']]);
+const eventFormats = new Map([['event', '2D'], ['eventask', '2D'], ['eventkeep', '2D'], ['ev3d', '3D']]);
 
 export function parseSofiCSV(text) {
   const rows = records(text);

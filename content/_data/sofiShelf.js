@@ -2,13 +2,14 @@ import fs from "node:fs";
 
 // Which cards go where on /sofi/. A card lands in the first group that matches.
 const leaveOut = ["fsft", "burn"]; // these tags never show up on the page
+const selling = ["ag6oaw", "a63mqt", "a68jn4", "bhj22d", "a89e80"]; // up for sale, so left out too
 const groups = [
   { key: "show", title: "The show-offs", about: "my favourites, and the ones I love showing people.", match: (card, has) => card.favourite || has("showoff") },
   { key: "frogs", title: "The frog pond", about: "every frog is a good frog.", match: (card, has) => has("frog", "acfroggy") },
   { key: "low", title: "Low gens", about: "gen 10 and under.", match: (card, has) => has("g10") || (card.gen && card.gen <= 10) },
   { key: "three", title: "3D event cards", about: "", match: (card, has) => has("ev3d") },
 ];
-const FRESH = 12; // how many new arrivals to show
+const FRESH = 12; // how many new arrivals to show, once they have a picture
 
 const plain = (text) => text.replace(/^(the|a|an) /i, "");
 const byName = (a, b) => plain(a).localeCompare(plain(b));
@@ -16,7 +17,7 @@ const byName = (a, b) => plain(a).localeCompare(plain(b));
 export default function () {
   const read = (name) => JSON.parse(fs.readFileSync(`content/_data/${name}.json`, "utf8"));
   const events = new Map(read("sofiEvents").map((event) => [event.id, `${event.name} ${event.year}`]));
-  const cards = read("sofiCards").filter((card) => !card.tags.some((tag) => leaveOut.includes(tag)));
+  const cards = read("sofiCards").filter((card) => !selling.includes(card.code) && !card.tags.some((tag) => leaveOut.includes(tag)));
 
   const shelves = groups.map((group) => ({ ...group, cards: [] }));
   const special = [];
@@ -42,7 +43,7 @@ export default function () {
 
   return {
     shelves: shelves.filter((shelf) => shelf.cards.length),
-    fresh: special.filter((card) => card.added).sort((a, b) => b.added.localeCompare(a.added)).slice(0, FRESH),
+    fresh: special.filter((card) => card.added && card.image).sort((a, b) => b.added.localeCompare(a.added)).slice(0, FRESH),
     list: [...series].sort(([a], [b]) => byName(a, b)).map(([name, owned]) => [name, owned.sort((a, b) => byName(a[0], b[0]) || a[1] - b[1])]),
     total: cards.length,
   };
