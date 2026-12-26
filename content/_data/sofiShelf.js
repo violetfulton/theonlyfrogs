@@ -9,7 +9,7 @@ const groups = [
   { key: "low", title: "Low gens", about: "gen 10 and under.", match: (card, has) => has("g10") || (card.gen && card.gen <= 10) },
   { key: "three", title: "3D event cards", about: "", match: (card, has) => has("ev3d") },
 ];
-const FRESH = 12; // how many new arrivals to show, once they have a picture
+const FRESH = 15; // how many new arrivals to show, once they have a picture
 
 const plain = (text) => text.replace(/^(the|a|an) /i, "");
 const byName = (a, b) => plain(a).localeCompare(plain(b));
@@ -43,7 +43,7 @@ export default function () {
 
   return {
     shelves: shelves.filter((shelf) => shelf.cards.length),
-    fresh: special.filter((card) => card.added && card.image).sort((a, b) => b.added.localeCompare(a.added)).slice(0, FRESH),
+    fresh: special.filter((card) => card.added && card.image).sort((a, b) => b.added.localeCompare(a.added) || (a.gen || 1e9) - (b.gen || 1e9)).slice(0, FRESH),
     list: [...series].sort(([a], [b]) => byName(a, b)).map(([name, owned]) => [name, owned.sort((a, b) => byName(a[0], b[0]) || a[1] - b[1])]),
     total: cards.length,
   };
