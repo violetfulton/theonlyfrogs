@@ -98,12 +98,12 @@ ul.in { margin: 0; list-style: none; }
 .top8 a { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
 .pic { width: 92px; max-width: 100%; height: 92px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--green); overflow: hidden; }
 
-/* lalafell.co.uk */
+/* aggrophobic.com */
 .lala { padding: 14px; border: 3px dashed #d9709f; text-align: center; color: #2f4a2c; background: #cfecc0 radial-gradient(#fff 2px, transparent 3px) 0 0 / 26px 26px; }
 .lala h2 { margin: 0; font-size: 12px; }
 .lala a { color: #a32c66; }
 .lala a:hover { color: #2f4a2c; }
-.lala .big { display: inline-block; padding: 4px 8px; font: 700 34px/1.1 "Pixelify Sans", Verdana, sans-serif; }
+.lala .big { display: inline-block; padding: 4px 8px; font: 700 clamp(24px, 8vw, 34px)/1.1 "Pixelify Sans", Verdana, sans-serif; }
 
 .blinkies { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; padding: 10px; }
 .news { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; }

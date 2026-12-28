@@ -25,7 +25,7 @@ It changes constantly because that is half the fun.
 | [Games](https://theonlyfrogs.com/games/) | The physical games on my shelf, plus a [digital shelf](https://theonlyfrogs.com/games/digital/) for ones I paid for |
 | [Pokémon](https://theonlyfrogs.com/shrines/pokemon/) | PC boxes, shiny Pokédex, favourites, adventures, and my collection |
 | [Animal Crossing](https://theonlyfrogs.com/shrines/animalcrossing/) | City Folk, New Leaf, and New Horizons |
-| [Final Fantasy XIV](https://lalafell.co.uk) | Aggro's achievements, wardrobe, trophy house, collections, and fishing |
+| [Final Fantasy XIV](https://aggrophobic.com) | Aggro's achievements, wardrobe, trophy house, collections, and fishing |
 | [Sofi](https://theonlyfrogs.com/sofi/) | My special Sofi cards, and a list of the rest |
 | [CDs](https://theonlyfrogs.com/cds/) | My Discogs collection |
 | [Physical media](https://theonlyfrogs.com/dvds/) | Films, box sets, and seasons on my shelf |
@@ -63,7 +63,7 @@ Collection data is kept together and reused across pages. Older Pokémon URLs re
 
 ## ⚔️ Final Fantasy XIV
 
-My FFXIV pages moved to [lalafell.co.uk](https://lalafell.co.uk). Old addresses forward there (`content/_data/ffxivMoved.js`).
+My FFXIV pages moved to [aggrophobic.com](https://aggrophobic.com). Old addresses forward there (`content/_data/ffxivMoved.js`).
 
 ## 📖 Guestbook and frog counter
 
